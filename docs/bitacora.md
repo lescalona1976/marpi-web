@@ -2,6 +2,13 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-04 (viernes, tarde): clientes, marcas, horario y entrega
+
+- **Luis confirma:** lunes a viernes, 8:00 a 18:00; entrega en sitio o retiro en el almacén; «Ekabel» con K (ekabel.net); Maresa es cliente y proveedor; marcas Siemens, Philips, Cabel y Ekabel.
+- **Logos** en `public/logos/`: Siemens, Philips y Coca-Cola de Wikimedia Commons (dominio público, marcas registradas); Ekabel del SVG de ekabel.net. Cabel y Maresa no tienen sitio ni logo público: van en texto. Revisados: sin scripts dentro de los SVG.
+- **Sitio:** franjas de clientes y de «Marcas y proveedores» en gris parejo (color al pasar el cursor), con aviso de que las marcas pertenecen a sus dueños. Horario en el JSON-LD (`Mo-Fr 08:00-18:00`). Ya no queda ninguna marca ámbar.
+- La lista de editoriales médicas de 2020 no se usa.
+
 ## 2026-12-04 (viernes, tarde): proyecto Astro, primera versión (sin publicar)
 
 - **Datos de Luis:** horario 8:00 a 18:00 (días por confirmar); almacén en la misma dirección; clientes y marcas se pueden mostrar. Dudas abiertas: grafía de «Ekabel», si la lista de editoriales médicas de 2020 son clientes reales, y la lista de marcas (no está en ningún documento).

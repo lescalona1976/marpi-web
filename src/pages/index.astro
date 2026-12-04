@@ -4,13 +4,14 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import QuoteBand from '../components/QuoteBand.astro';
 import hero from '../assets/photos/hero-cable-reels.jpg';
-import { MAIN_LINES, OTHER_LINES, waLink, PENDING } from '../data/site';
+import LogoStrip from '../components/LogoStrip.astro';
+import { MAIN_LINES, OTHER_LINES, CLIENTS, BRANDS, SITE, waLink } from '../data/site';
 
 const steps = [
   { t: 'Nos escribe', d: 'Por WhatsApp o correo: producto, cantidad y lugar de entrega.' },
   { t: 'Revisamos', d: 'Especificaciones y disponibilidad con nuestros proveedores.' },
   { t: 'Le cotizamos', d: 'Le enviamos la cotización con el precio del día.' },
-  { t: 'Entrega', d: 'Coordinamos la entrega del pedido.', pending: PENDING.delivery },
+  { t: 'Entrega', d: `${SITE.delivery}.` },
 ];
 ---
 <Base title="Representaciones Marpi · Suministro eléctrico industrial en Caracas"
@@ -84,34 +85,24 @@ const steps = [
             <span class="font-display text-[28px] font-extrabold text-carbon/25">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="mt-1 text-[18px] font-bold">{s.t}</h3>
             <p class="mt-1 text-[15px] text-suave">{s.d}</p>
-            {s.pending && <p class="mt-2"><span class="pendiente">{s.pending}</span></p>}
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <!-- Clientes y marcas: a la espera de la lista de Oscar -->
-  <section class="contenedor py-16 sm:py-20">
-    <div class="grid gap-12 lg:grid-cols-2">
-      <div>
-        <p class="eyebrow">Clientes</p>
-        <h2 class="mt-2 text-[28px] font-extrabold">Han confiado en nosotros</h2>
-        <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <li class="flex h-20 items-center justify-center rounded-lg border border-linea font-display font-bold text-carbon">Coca-Cola</li>
-          <li class="flex h-20 flex-col items-center justify-center gap-1 rounded-lg border border-linea px-2 text-center font-display font-bold text-carbon">Ekabel <span class="pendiente font-sans text-[11px]">¿se escribe así?</span></li>
-          <li class="flex h-20 items-center justify-center rounded-lg border border-dashed border-pendiente/40 bg-pendiente-fondo/50 px-2 text-center text-[13px] text-pendiente">{PENDING.clients}</li>
-        </ul>
-      </div>
-      <div>
-        <p class="eyebrow">Marcas</p>
-        <h2 class="mt-2 text-[28px] font-extrabold">Marcas que manejamos</h2>
-        <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {[1, 2, 3].map(() => (
-            <li class="flex h-20 items-center justify-center rounded-lg border border-dashed border-pendiente/40 bg-pendiente-fondo/50 px-2 text-center text-[13px] text-pendiente">{PENDING.brands}</li>
-          ))}
-        </ul>
-      </div>
+  <!-- Clientes y marcas (Luis, 2026-12-04) -->
+  <section class="contenedor space-y-14 py-16 sm:py-20">
+    <div>
+      <p class="eyebrow">Clientes</p>
+      <h2 class="mt-2 text-[28px] font-extrabold sm:text-[32px]">Han confiado en nosotros</h2>
+      <div class="mt-6"><LogoStrip items={CLIENTS} /></div>
+    </div>
+    <div>
+      <p class="eyebrow">Marcas y proveedores</p>
+      <h2 class="mt-2 text-[28px] font-extrabold sm:text-[32px]">Lo que se usa en la industria venezolana</h2>
+      <div class="mt-6"><LogoStrip items={BRANDS} /></div>
+      <p class="mt-4 text-[13px] text-suave">Las marcas y logotipos pertenecen a sus respectivos dueños.</p>
     </div>
   </section>
 

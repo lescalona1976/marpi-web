@@ -19,7 +19,8 @@ Recopilado el 2026-12-04. **Todo lo de la presentación es de 2020: confirmar co
 | Correo | representacionesmarpi@gmail.com | Presentación y Luis | Sin «n». Será el destino del formulario |
 | Dueño | Oscar Martínez | Luis | — |
 | Lema | «Excelencia en servicios» | Presentación | Opcional |
-| Horario | 8:00 a. m. a 6:00 p. m. | Luis (2026-12-04) | Hora confirmada; **días por confirmar** |
+| Horario | Lunes a viernes, 8:00 a. m. a 6:00 p. m. | Luis (2026-12-04) | Confirmado |
+| Entrega | En sitio o retiro en el almacén | Luis (2026-12-04) | Confirmado |
 | Almacén | La misma dirección de la presentación | Luis (2026-12-04) | Confirmado |
 | Dominio | representacionesmarpi.com, registrado el 2026-12-04 en Hostinger, vence el 2027-12-04 | RDAP | DNS estacionado (ver `README.md`) |
 
@@ -43,7 +44,8 @@ Recopilado el 2026-12-04. **Todo lo de la presentación es de 2020: confirmar co
 - **La lámina «Clientes» de la presentación no se usa:** lista editoriales y distribuidoras de libros médicos, con RIF y nombres de personas, que no encajan con el giro. Parece copiada de otra presentación. **No copiar esos datos** a ningún lado.
 - Nombres o logos de clientes en el sitio: **solo con permiso de cada uno**.
 - **2026-12-04, Luis:** los clientes se pueden nombrar y mostrar con su logo (buscarlos en la web). Corrige el nombre: es «Ecabel» o similar **con K**, no «Cabel» (pendiente la grafía exacta). Dice que en los documentos hay más clientes: la única lista es la lámina de 2020 (editoriales de libros médicos), que no encaja con el giro; **se le preguntó antes de usarla**.
-- **Marcas:** Luis dice que se pueden mostrar y menciona «Maresa» y marcas de cable, pero **no hay lista de marcas en ningún documento** (ni en el PDF ni en el PPTX de 2020). Falta la lista.
+- **Actualización (2026-12-04, tarde):** es **Ekabel** (ekabel.net, grupo Yottek; energía y cables). **Maresa** es cliente y proveedor (sin sitio web ni logo público). Marcas confirmadas por Luis: **Siemens, Philips, Cabel** (Interamericana de Cables Venezuela, grupo Centelsa; sin sitio propio), **Ekabel**. Clientes en el sitio: Coca-Cola, Ekabel, Maresa. La lista de editoriales médicas de 2020 **no se usa** (Luis no la confirmó).
+- **Marcas (antes):** Luis dice que se pueden mostrar y menciona «Maresa» y marcas de cable, pero **no hay lista de marcas en ningún documento** (ni en el PDF ni en el PPTX de 2020). Falta la lista.
 
 ## Logo
 

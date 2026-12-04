@@ -1,9 +1,6 @@
 import { SITE } from '../data/site';
 
-/**
- * JSON-LD de la empresa. Sin `openingHoursSpecification` hasta que Oscar
- * confirme los días de atención (la hora ya está confirmada).
- */
+/** JSON-LD de la empresa. */
 export const businessSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
@@ -14,6 +11,7 @@ export const businessSchema = {
   email: SITE.email,
   telephone: SITE.phones.map((p) => p.tel),
   taxID: SITE.rif,
+  openingHours: SITE.hours.openingHours,
   address: {
     '@type': 'PostalAddress',
     streetAddress: SITE.address.street,

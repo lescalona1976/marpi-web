@@ -11,7 +11,8 @@ Estado al 2026-12-04: **página provisional en producción** en https://represen
 - Cuando llegue el sitio Astro, `deploy/publish.sh` publica sobre el mismo `current` y se quita el `noindex`. El logo provisional se sirve con caché de un año: un logo nuevo va con otro nombre de archivo.
 
 ## Decisiones pendientes (preguntar de a una)
-- Confirmar lo que falta de `docs/investigacion.md`: días de atención; grafía de «Ekabel»; si las editoriales médicas de la lámina de 2020 son clientes reales; lista de marcas (no está en ningún documento); entrega en sitio o retiro; fotos reales. Ya confirmados por Luis: RIF, dirección (también almacén), WhatsApp **+58 412 719 2580**, horario 8:00 a 18:00, permiso para mostrar clientes y marcas.
+- Fotos reales de Oscar (almacén, mercancía), cuando las tenga.
+- Formulario de cotización con contact-api (requiere aprobación de Luis) y publicación del sitio en lugar de la página provisional.
 
 Antes de trabajar, lee en este orden:
 1. `docs/README.md`: estado, pendientes y dónde está cada cosa.

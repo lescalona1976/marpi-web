@@ -2,7 +2,7 @@
  * Datos de la empresa y del catálogo. Una sola fuente para todo el sitio.
  *
  * Regla del proyecto: nada inventado. Lo que no está confirmado por Luis u Oscar
- * va en `PENDING` y se muestra como marca ámbar en la vista previa.
+ * se marca con la clase `.pendiente` (ámbar) hasta confirmarlo.
  * Fuentes: docs/investigacion.md (presentación 2020 + Luis, 2026-12-04).
  */
 import type { ImageMetadata } from 'astro';
@@ -40,18 +40,31 @@ export const SITE = {
     country: 'Venezuela',
     countryCode: 'VE',
   },
-  // Confirmado por Luis el 2026-12-04: 8:00 a 18:00. Los días, todavía no.
-  hours: { open: '8:00 a. m.', close: '6:00 p. m.' },
+  // Confirmado por Luis el 2026-12-04.
+  hours: { days: 'Lunes a viernes', open: '8:00 a. m.', close: '6:00 p. m.', openingHours: 'Mo-Fr 08:00-18:00' },
+  // Confirmado por Luis el 2026-12-04.
+  delivery: 'Entrega en sitio o retiro en nuestro almacén',
   tagline: 'Excelencia en servicios',
 } as const;
 
-/** Textos de lo que falta confirmar. Se muestran con la clase `.pendiente`. */
-export const PENDING = {
-  hoursDays: 'días de atención por confirmar',
-  delivery: 'confirmar con Oscar: entrega en sitio o retiro',
-  brands: 'lista de marcas por confirmar con Oscar',
-  clients: 'lista y logos de clientes por confirmar',
-} as const;
+/**
+ * Clientes y marcas. Luis, 2026-12-04: se pueden nombrar y mostrar con logo.
+ * Logos: Siemens, Philips y Coca-Cola de Wikimedia Commons; Ekabel de ekabel.net.
+ * Cabel y Maresa no tienen sitio ni logo público: van en texto.
+ */
+export interface Mark { name: string; logo?: string; note?: string }
+export const CLIENTS: Mark[] = [
+  { name: 'Coca-Cola', logo: '/logos/coca-cola.svg' },
+  { name: 'Ekabel', logo: '/logos/ekabel.svg' },
+  { name: 'Maresa' },
+];
+export const BRANDS: Mark[] = [
+  { name: 'Siemens', logo: '/logos/siemens.svg' },
+  { name: 'Philips', logo: '/logos/philips.svg' },
+  { name: 'Cabel', note: 'Interamericana de Cables Venezuela' },
+  { name: 'Ekabel', logo: '/logos/ekabel.svg' },
+  { name: 'Maresa' },
+];
 
 export const waLink = (text: string = SITE.whatsapp.greeting) =>
   `https://wa.me/${SITE.whatsapp.number}?text=${encodeURIComponent(text)}`;

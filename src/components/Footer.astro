@@ -1,6 +1,6 @@
 ---
 import LogoNeg from '../assets/brand/marpi-horizontal-negativo.svg';
-import { SITE, NAV, MAIN_LINES, waLink, PENDING } from '../data/site';
+import { SITE, NAV, MAIN_LINES, waLink } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="bg-carbon-hondo text-[15px] text-white/75">
@@ -23,7 +23,7 @@ const year = new Date().getFullYear();
         <li><a class="no-underline hover:text-white" href={waLink()}>WhatsApp {SITE.whatsapp.display}</a></li>
         {SITE.phones.map((p) => <li><a class="no-underline hover:text-white" href={`tel:${p.tel}`}>{p.display}</a></li>)}
         <li><a class="no-underline hover:text-white" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-        <li>{SITE.hours.open} a {SITE.hours.close} <span class="pendiente">{PENDING.hoursDays}</span></li>
+        <li>{SITE.hours.days}, {SITE.hours.open} a {SITE.hours.close}</li>
         <li>{SITE.address.locality}, {SITE.address.country}</li>
       </ul>
     </div>
