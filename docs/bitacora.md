@@ -2,6 +2,19 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-04 (viernes, tarde): página provisional publicada con su certificado
+
+- **Datos confirmados por Luis:** WhatsApp de Oscar **+58 412 719 2580**; RIF J-40875161-5 y dirección sin cambios.
+- **Página provisional** en `maintenance/` (HTML estático, sin JavaScript ni terceros, `noindex`): logo PNG de 2020, «Sitio en construcción», línea de suministro eléctrico industrial, WhatsApp (`wa.me/584127192580` con saludo), los dos teléfonos, correo, ciudad, razón social y RIF. Colores del logo; el verde nunca como texto sobre blanco.
+- **Publicación:** `deploy/publish-maintenance.sh` copia a `releases/<fecha>_mantenimiento` y mueve `current` (sin sudo). Agrega `404.html` (la misma página) y `robots.txt`.
+- **Nginx y certificado:** `deploy/install-nginx.sh`, revisado y **corrido por Luis con sudo** a las 12:21:
+  - bloque temporal solo HTTP (`deploy/nginx/marpi-bootstrap.conf`) → `certbot certonly --nginx --account 0a452f76…` (linaje `representacionesmarpi.com`, apex + www, vence 2027-03-04) → bloque definitivo `deploy/nginx/marpi-prod.conf` (copia del patrón de alisotec-prod, sin contact-api);
+  - renovación simulada con éxito (autenticador `nginx`, como los demás);
+  - respaldo en `/root/nginx-backup-marpi-20261204_122152`. Para deshacer: `deploy/uninstall-nginx.sh`.
+- **Antes de correrlo:** las dos configuraciones se probaron en una Nginx aislada sin root (certificado autofirmado, otros puertos): redirecciones, 404, cabeceras y caché.
+- **Verificado desde afuera** (rdp.alicanto): HTTP → 301 a HTTPS conservando ruta; `www` → apex; 404 correcto; certificado Let's Encrypt válido para los dos nombres; HSTS, nosniff y referrer-policy; alisotec.com y stelliscorp.com sin cambios (200, sus redirecciones y sus certificados). Capturas del sitio en vivo a 1280 y 390 px sin errores de consola.
+- **Regla nueva de Luis:** las capturas se le pasan con una URL que abra en el navegador (página de revisión publicada), no como rutas de `/tmp`.
+
 ## 2026-12-04 (viernes, tarde): traspaso a la sesión propia
 
 - Luis decidió cerrar el trabajo de Marpi en la sesión de `/home/lescalona` y seguir en una sesión de Claude abierta en este proyecto.

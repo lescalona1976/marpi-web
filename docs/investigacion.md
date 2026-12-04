@@ -13,9 +13,9 @@ Recopilado el 2026-12-04. **Todo lo de la presentación es de 2020: confirmar co
 | Dato | Valor | Fuente | Estado |
 |---|---|---|---|
 | Razón social | Representaciones Marpi 2020, C.A. | Presentación | Confirmar |
-| RIF | J-40875161-5 (la presentación lo escribe todo junto: «J-408751615») | Presentación | Confirmar con el RIF vigente |
-| Dirección | Av. José Félix Rivas, casa n.º 49, sector José Félix Rivas, Caracas – Miranda, zona postal 1073 | Presentación | Confirmar (y si hay almacén aparte) |
-| Teléfonos | 0412-719.25.80 y 0414-719.25.80 | Presentación | Confirmar cuál es WhatsApp |
+| RIF | J-40875161-5 (la presentación lo escribe todo junto: «J-408751615») | Presentación y Luis | **Confirmado** por Luis (2026-12-04): no cambió |
+| Dirección | Av. José Félix Rivas, casa n.º 49, sector José Félix Rivas, Caracas – Miranda, zona postal 1073 | Presentación y Luis | **Confirmada** por Luis (2026-12-04): no cambió. Falta saber si hay almacén aparte |
+| Teléfonos | 0412-719.25.80 y 0414-719.25.80 | Presentación y Luis | **WhatsApp: +58 412 719 2580** (confirmado por Luis, 2026-12-04) |
 | Correo | representacionesmarpi@gmail.com | Presentación y Luis | Sin «n». Será el destino del formulario |
 | Dueño | Oscar Martínez | Luis | — |
 | Lema | «Excelencia en servicios» | Presentación | Opcional |

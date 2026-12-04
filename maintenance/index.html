@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Representaciones Marpi 2020, C.A. · Sitio en construcción</title>
+<meta name="description" content="Representaciones Marpi 2020, C.A.: suministro eléctrico industrial en Caracas. Cables y conductores, transformadores, tableros y protecciones. Sitio en construcción.">
+<!-- Página provisional: que no se indexe "en construcción"; el sitio definitivo quita esta línea. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3A3A3A">
+<!-- Sin favicon todavía (pendiente el logo en SVG): evita la petición a /favicon.ico. -->
+<link rel="icon" href="data:,">
+<style>
+  /* Colores del logo de 2020. El verde no se usa para texto sobre blanco (contraste 2,2:1). */
+  :root {
+    --verde: #7AC143;
+    --carbon: #3A3A3A;
+    --tinta: #1F1F1F;
+    --suave: #555B61;
+    --linea: #DDE1E4;
+    --fondo: #F3F4F5;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    background: var(--fondo); color: var(--tinta);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  /* Franja superior con los dos colores del logo */
+  .franja { height: 8px; background: linear-gradient(90deg, var(--carbon) 0 38%, var(--verde) 38% 100%); }
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
+  .tarjeta {
+    width: 100%; max-width: 680px; background: #fff; border: 1px solid var(--linea);
+    border-radius: 14px; box-shadow: 0 12px 32px rgba(58, 58, 58, .08); overflow: hidden;
+  }
+  .cabeza { padding: 36px 40px 28px; border-bottom: 1px solid var(--linea); }
+  .logo { display: block; width: 260px; max-width: 100%; height: auto; }
+  .estado {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 24px;
+    padding: 5px 12px; border-radius: 999px; background: #EEF7E6; color: #2F5418;
+    font-size: .85rem; font-weight: 600; letter-spacing: .02em;
+  }
+  .estado::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--verde);
+  }
+  h1 { margin: 14px 0 8px; font-size: 1.85rem; line-height: 1.2; color: var(--carbon); }
+  .lineas { margin: 0; color: var(--suave); }
+  .contacto { padding: 28px 40px 32px; }
+  h2 {
+    margin: 0 0 14px; font-size: .8rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--suave);
+  }
+  dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; }
+  dt { color: var(--suave); }
+  dd { margin: 0; font-weight: 600; }
+  dd a { color: var(--tinta); text-decoration-color: var(--verde); text-decoration-thickness: 2px;
+         text-underline-offset: 3px; }
+  dd a:hover { color: #000; text-decoration-color: var(--carbon); }
+  a:focus-visible { outline: 3px solid var(--carbon); outline-offset: 2px; border-radius: 3px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .boton {
+    display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 700;
+    text-decoration: none; background: var(--verde); color: var(--carbon); /* 5,2:1 */
+  }
+  .boton.secundario { background: #fff; color: var(--carbon); border: 2px solid var(--carbon); padding: 9px 18px; }
+  .boton:hover { filter: brightness(.95); }
+  footer {
+    padding: 20px 16px 28px; text-align: center; font-size: .85rem; color: var(--suave);
+  }
+  .nw { white-space: nowrap; }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .cabeza { padding: 28px 22px 22px; }
+    .contacto { padding: 22px 22px 26px; }
+    .logo { width: 220px; }
+    h1 { font-size: 1.5rem; }
+    dl { grid-template-columns: 1fr; gap: 2px; }
+    dd { margin-bottom: 10px; }
+    .acciones { flex-direction: column; }
+    .boton { text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="franja" aria-hidden="true"></div>
+<main>
+  <article class="tarjeta">
+    <header class="cabeza">
+      <img class="logo" src="/logo-marpi.png" width="354" height="144"
+           alt="Representaciones Marpi 2020, C.A.">
+      <p class="estado">Sitio en construcción</p>
+      <h1>Suministro eléctrico industrial</h1>
+      <p class="lineas">Cables y conductores, transformadores, tableros y protecciones para empresas,
+      obras e industria.</p>
+    </header>
+
+    <section class="contacto" aria-labelledby="t-contacto">
+      <h2 id="t-contacto">Contacto</h2>
+      <dl>
+        <dt>WhatsApp</dt>
+        <dd><a href="https://wa.me/584127192580">+58 412 719 2580</a></dd>
+        <dt>Teléfonos</dt>
+        <dd><a href="tel:+584127192580">0412-719 25 80</a> · <a href="tel:+584147192580">0414-719 25 80</a></dd>
+        <dt>Correo</dt>
+        <dd><a href="mailto:representacionesmarpi@gmail.com">representacionesmarpi<wbr>@gmail.com</a></dd>
+        <dt>Ciudad</dt>
+        <dd>Caracas, Venezuela</dd>
+      </dl>
+      <div class="acciones">
+        <a class="boton" href="https://wa.me/584127192580?text=Hola%2C%20quisiera%20solicitar%20una%20cotizaci%C3%B3n.">Escribir por WhatsApp</a>
+        <a class="boton secundario" href="mailto:representacionesmarpi@gmail.com?subject=Solicitud%20de%20cotizaci%C3%B3n">Cotizar por correo</a>
+      </div>
+    </section>
+  </article>
+</main>
+<footer>
+  <span class="nw">Representaciones Marpi 2020, C.A.</span> · <span class="nw">RIF J-40875161-5</span>
+</footer>
+</body>
+</html>

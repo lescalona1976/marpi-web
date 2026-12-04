@@ -13,23 +13,26 @@ Actualizado el 2026-12-04.
 | `docs/referencias/idea-oscar-2026-12-04.jpeg` | Idea de Oscar para el inicio (imagen hecha con IA) |
 | `assets-source/logo/` | Logo original (PNG de 2020); acá irá el SVG redibujado |
 | `assets-source/original/` (750, **fuera del repo**) | PDF y PPTX «Marpi 2020» de Oscar |
+| `maintenance/` | Página provisional «Sitio en construcción» (en producción desde el 4-dic) |
+| `deploy/` | `publish-maintenance.sh`, `install-nginx.sh` y `uninstall-nginx.sh` (sudo), `nginx/` |
 | `PROMPT-ARRANQUE.md` | Texto para abrir la primera sesión de Claude en este proyecto |
 
 ## Estado
 
 - Propuesta lista. Luis la está revisando.
-- Datos legales y de contacto casi completos (presentación de 2020), por confirmar con Oscar.
+- RIF, dirección y WhatsApp (+58 412 719 2580) confirmados por Luis el 4-dic. Faltan horario, líneas actuales, clientes y marcas.
 - Logo encontrado; falta redibujarlo.
 - **Proyecto Astro sin crear.**
-- **DNS ya apunta al servidor** (Luis, 4-dic): A `@` = 147.182.146.51; `www` CNAME. MX nulo, SPF `-all` y DMARC `reject` se dejan igual (Marpi usa Gmail). **Hoy el dominio muestra la página de Nginx por HTTP y el certificado de Alisotec por HTTPS**: urge el server block y el certificado de Marpi (sudo de Luis).
+- **DNS apunta al servidor** (A `@` = 147.182.146.51; `www` CNAME). MX nulo, SPF `-all` y DMARC `reject` se dejan igual (Marpi usa Gmail).
+- **En producción desde el 4-dic:** página provisional en https://representacionesmarpi.com, con server block `marpi-prod` y certificado Let's Encrypt propio (apex + www, renovación automática con el autenticador nginx). Sin formulario todavía.
 
 ## Pendientes, en orden
 
-0. **Urgente:** página provisional «Próximamente» con su server block de Nginx y su certificado, para que el dominio no muestre Nginx ni Alisotec.
+0. ~~Página provisional con server block y certificado~~ **Hecho el 4-dic.**
 1. Luis revisa la propuesta. Oscar mandó su idea (`docs/referencias/`): definir catálogo con precios o «Cotizar».
-2. Confirmar con Oscar los datos de `docs/investigacion.md` (RIF vigente, dirección, cuál número es WhatsApp, horario, líneas actuales, clientes y permisos, marcas).
+2. Confirmar con Oscar lo que falta de `docs/investigacion.md` (horario, si hay almacén aparte, líneas actuales, clientes y permisos, marcas).
 3. Redibujar el logo en SVG y aprobarlo.
 4. ~~Repositorio~~ **Hecho el 4-dic:** `lescalona1976/marpi-web` con deploy key y primer push.
 5. Proyecto Astro (patrón de alisotec-web, puerto 4324), páginas, formulario y capturas.
-6. Publicación, con aprobación de Luis y por script: server block de Nginx, certificado, alta de Marpi en contact-api (producción), y prueba real del formulario (el A en Hostinger ya está cambiado).
+6. Publicación del sitio Astro: `deploy/publish.sh` sobre el mismo `current`; alta de Marpi en contact-api (producción, por script de Luis), `include snippets/contact-api.conf` en `marpi-prod` y prueba real del formulario. Nginx y certificado ya están.
 7. Visibilidad: Search Console, perfil de Google Business y WhatsApp Business.
