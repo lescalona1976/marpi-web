@@ -2,6 +2,12 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-04 (viernes, tarde): logo aprobado y sin precios
+
+- **Logo aprobado** por Luis (dice que a Oscar le va a gustar).
+- **Precios: no se muestran.** Todo se pide por cotización. Razón de Luis: los conductores eléctricos dependen del precio del cobre, un commodity que cambia todo el tiempo.
+- Creado `deploy/rollback-release.sh` (copia del de alisotec-web), que faltaba.
+
 ## 2026-12-04 (viernes, tarde): logo decidido y archivos finales
 
 - **Maqueta de usos** (https://claude.ai/artifact/MuvkHAVG51CYdHM3YoNBkp): escudo 2020, círculo de Oscar y una mezcla, en siete lugares. El círculo de Oscar resultó ser el mismo escudo dentro de un aro verde.

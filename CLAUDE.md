@@ -11,7 +11,6 @@ Estado al 2026-12-04: **página provisional en producción** en https://represen
 - Cuando llegue el sitio Astro, `deploy/publish.sh` publica sobre el mismo `current` y se quita el `noindex`. El logo provisional se sirve con caché de un año: un logo nuevo va con otro nombre de archivo.
 
 ## Decisiones pendientes (preguntar de a una)
-- **Precios:** la idea de Oscar muestra «Productos destacados» con precios en $. Recomendación dada a Luis: «Consultar precio / Cotizar» (WhatsApp o formulario), porque los precios en un sitio estático hay que mantenerlos al día. Lo decide Luis con Oscar.
 - **Alcance de líneas:** Luis la describe como ferretería eléctrica industrial, no de menudeo. La idea de Oscar suma herramientas, papelería e iluminación. Definir qué categorías van.
 - Confirmar lo que falta de `docs/investigacion.md` (horario, almacén aparte, líneas, clientes, marcas). Ya confirmados por Luis: RIF, dirección y WhatsApp **+58 412 719 2580**.
 
@@ -21,8 +20,9 @@ Antes de trabajar, lee en este orden:
 3. `docs/investigacion.md`: datos de la empresa, qué está confirmado y qué no.
 4. `docs/propuesta-marpi.html`: brochure, maqueta y plan aprobado como punto de partida.
 
-## Logo (decidido el 2026-12-04)
-- El escudo de 2020 es la marca; el círculo de Oscar es su versión para espacios redondos. Qué archivo va en cada lugar: `assets-source/logo/README.md`. Falta que Oscar lo vea.
+## Decisiones tomadas
+- **Logo (2026-12-04, aprobado por Luis; dice que a Oscar le va a gustar):** el escudo de 2020 es la marca; el círculo de Oscar es su versión para espacios redondos. Qué archivo va en cada lugar: `assets-source/logo/README.md`.
+- **Sin precios en el sitio (2026-12-04, Luis):** todo producto lleva «Solicitar cotización» (WhatsApp o formulario), nunca un precio. Razón: los conductores eléctricos se cotizan según el cobre, que es un commodity y cambia todo el tiempo. La sección «Productos destacados con precios» de la idea de Oscar no va así.
 
 ## Reglas
 - **Regla n.º 1 (Luis, 2026-12-04): la conversación con Luis es siempre en español**, también los resúmenes y los informes finales. Documentos en español. El código va en inglés, con comentarios en español. Luis dicta por voz: interpreta los nombres mal transcritos («Marpin» = Marpi, «ekabel» = Cabel, «breques» = breakers…). Avanza paso a paso.
