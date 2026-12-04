@@ -11,7 +11,7 @@ Estado al 2026-12-04: **página provisional en producción** en https://represen
 - Cuando llegue el sitio Astro, `deploy/publish.sh` publica sobre el mismo `current` y se quita el `noindex`. El logo provisional se sirve con caché de un año: un logo nuevo va con otro nombre de archivo.
 
 ## Decisiones pendientes (preguntar de a una)
-- Confirmar lo que falta de `docs/investigacion.md` (horario, almacén aparte, líneas, clientes, marcas). Ya confirmados por Luis: RIF, dirección y WhatsApp **+58 412 719 2580**.
+- Confirmar lo que falta de `docs/investigacion.md` (horario, almacén aparte, clientes y permiso para nombrarlos, marcas, fotos reales). Ya confirmados por Luis: RIF, dirección y WhatsApp **+58 412 719 2580**.
 
 Antes de trabajar, lee en este orden:
 1. `docs/README.md`: estado, pendientes y dónde está cada cosa.
