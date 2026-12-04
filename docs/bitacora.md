@@ -2,6 +2,21 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-04 (viernes, tarde): repositorio, DNS e idea de Oscar
+
+- **Repositorio:** Luis creó `lescalona1976/marpi-web` con la deploy key. Primer push hecho (`c913ae6`).
+- **DNS cambiado por Luis:** `representacionesmarpi.com` → A **147.182.146.51** (TTL 60); `www` es CNAME a la raíz. Sin AAAA.
+- **⚠️ Lo que ve hoy un visitante** (probado desde afuera): por HTTP, «Welcome to nginx!» (el `default_server`). Por HTTPS, el certificado de **alisotec.com** (advertencia del navegador) y, si se acepta, **redirección a alisotec.com**. Falta el server block de Marpi y su certificado (requiere sudo de Luis).
+- **Idea de Oscar** (`docs/referencias/idea-oscar-2026-12-04.jpeg`, imagen hecha con IA):
+  - paleta **verde y gris carbón**, igual que el logo;
+  - logo en **versión circular** (la «M» dentro de un círculo verde), distinta del escudo de 2020;
+  - menú: Inicio, Catálogo, Nosotros, Contacto y el botón verde «Cotizar»;
+  - hero: «Soluciones en materiales eléctricos y ferretería» y «Todo en cables, iluminación, herramientas, seguridad industrial y papelería en Caracas», con fotos de cable de cobre, carretes, tiras LED y bombillos;
+  - «Nuestras categorías»: Materiales eléctricos, Herramientas, Seguridad industrial y Papelería;
+  - «**Productos destacados con precios en $**» (cable n.º 2 AWG, bombillos recargables);
+  - los textos pequeños vienen deformados por la IA: es una idea, no un contenido.
+- **A decidir con Luis y Oscar:** Oscar imagina un **catálogo con precios** y líneas de detal (herramientas, papelería, bombillos). Luis lo describió como ferretería industrial, no de menudeo. Mostrar precios en un sitio estático obliga a mantenerlos al día, o se cambia por «Consultar precio / Cotizar».
+
 ## 2026-12-04 (viernes, mediodía): apertura del proyecto
 
 - **Origen:** el trabajo empezó en la sesión de `/home/lescalona`. Luis compró `representacionesmarpi.com` para la empresa de su amigo Oscar Martínez y pidió investigación, brochure, maqueta y plan. Después pidió llevarlo a su propio proyecto: `/var/www/marpi-web`, creado por Luis con `sudo install -d -o lescalona -g www-data -m 2775`.
