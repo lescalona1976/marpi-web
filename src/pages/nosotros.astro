@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import QuoteBand from '../components/QuoteBand.astro';
 import photo from '../assets/photos/copper-cables.jpg';
 import LogoStrip from '../components/LogoStrip.astro';
-import { SITE, CLIENTS, BRANDS } from '../data/site';
+import { SITE, PARTNERS } from '../data/site';
 ---
 <Base title="Nosotros" description="Representaciones Marpi 2020, C.A.: suministro eléctrico industrial en Caracas para empresas, obras e industria.">
   <PageHero eyebrow="Nosotros" title="Representaciones Marpi 2020, C.A." text={SITE.tagline} />
@@ -39,10 +39,10 @@ import { SITE, CLIENTS, BRANDS } from '../data/site';
       </div>
     </div>
   </section>
-  <section class="contenedor space-y-12 py-16">
-    <div><h2 class="text-[26px] font-extrabold">Clientes</h2><div class="mt-5"><LogoStrip items={CLIENTS} /></div></div>
-    <div><h2 class="text-[26px] font-extrabold">Marcas y proveedores</h2><div class="mt-5"><LogoStrip items={BRANDS} /></div>
-      <p class="mt-4 text-[13px] text-suave">Las marcas y logotipos pertenecen a sus respectivos dueños.</p></div>
+  <section class="contenedor py-16">
+    <h2 class="text-[26px] font-extrabold">Empresas y marcas con las que trabajamos</h2>
+    <div class="mt-5"><LogoStrip items={PARTNERS} /></div>
+    <p class="mt-4 text-[13px] text-suave">Las marcas y logotipos pertenecen a sus respectivos dueños.</p>
   </section>
   <QuoteBand />
 </Base>

@@ -2,6 +2,13 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-04 (viernes, tarde): ajustes de Luis y salida al aire
+
+- **Una sola franja** «Empresas y marcas con las que trabajamos» (Coca-Cola, Siemens, Philips, Ekabel, Cabel, Maresa). Luis no quería separar clientes de marcas; el título neutro evita dar a entender que Siemens o Philips son clientes.
+- **Dirección en el sitio:** «Av. José Félix Rivas, Caracas, Miranda, zona postal 1073» (sin casa ni sector, pedido de Luis).
+- **Fotos verticales** (transformador, tablero) estiraban las tarjetas de /productos: alto fijo. Las capturas ahora recorren la página para cargar las imágenes diferidas y revisan que todas carguen.
+- **Créditos de imágenes:** Luis preguntó si quitarlos. Se mantienen: 8 de las 11 fotos son CC BY o CC BY-SA y exigen nombrar al autor. Alternativa ofrecida: cambiarlas por fotos de dominio público y luego quitar la página.
+
 ## 2026-12-04 (viernes, tarde): clientes, marcas, horario y entrega
 
 - **Luis confirma:** lunes a viernes, 8:00 a 18:00; entrega en sitio o retiro en el almacén; «Ekabel» con K (ekabel.net); Maresa es cliente y proveedor; marcas Siemens, Philips, Cabel y Ekabel.

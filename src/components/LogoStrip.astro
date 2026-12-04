@@ -5,7 +5,7 @@ const { items } = Astro.props;
 ---
 <!-- Logos en gris para que la franja se vea pareja; toman su color al pasar el cursor.
      Los que no tienen logo público van en texto, con el mismo peso visual. -->
-<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
   {items.map((m) => (
     <li class="group flex h-24 flex-col items-center justify-center rounded-lg border border-linea bg-white px-5 text-center">
       {m.logo

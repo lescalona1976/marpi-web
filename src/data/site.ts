@@ -33,7 +33,8 @@ export const SITE = {
     { display: '0414-719 25 80', tel: '+584147192580' },
   ],
   address: {
-    street: 'Av. José Félix Rivas, casa n.º 49, sector José Félix Rivas',
+    // Luis, 2026-12-04: sin «casa n.º 49» ni «sector» en el sitio (se ve feo).
+    street: 'Av. José Félix Rivas',
     locality: 'Caracas',
     region: 'Miranda',
     postalCode: '1073',
@@ -53,16 +54,13 @@ export const SITE = {
  * Cabel y Maresa no tienen sitio ni logo público: van en texto.
  */
 export interface Mark { name: string; logo?: string; note?: string }
-export const CLIENTS: Mark[] = [
+/** Una sola franja, sin separar clientes de marcas o proveedores (Luis, 2026-12-04). */
+export const PARTNERS: Mark[] = [
   { name: 'Coca-Cola', logo: '/logos/coca-cola.svg' },
-  { name: 'Ekabel', logo: '/logos/ekabel.svg' },
-  { name: 'Maresa' },
-];
-export const BRANDS: Mark[] = [
   { name: 'Siemens', logo: '/logos/siemens.svg' },
   { name: 'Philips', logo: '/logos/philips.svg' },
-  { name: 'Cabel', note: 'Interamericana de Cables Venezuela' },
   { name: 'Ekabel', logo: '/logos/ekabel.svg' },
+  { name: 'Cabel', note: 'Interamericana de Cables Venezuela' },
   { name: 'Maresa' },
 ];
 

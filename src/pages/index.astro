@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro';
 import QuoteBand from '../components/QuoteBand.astro';
 import hero from '../assets/photos/hero-cable-reels.jpg';
 import LogoStrip from '../components/LogoStrip.astro';
-import { MAIN_LINES, OTHER_LINES, CLIENTS, BRANDS, SITE, waLink } from '../data/site';
+import { MAIN_LINES, OTHER_LINES, PARTNERS, SITE, waLink } from '../data/site';
 
 const steps = [
   { t: 'Nos escribe', d: 'Por WhatsApp o correo: producto, cantidad y lugar de entrega.' },
@@ -91,17 +91,12 @@ const steps = [
     </div>
   </section>
 
-  <!-- Clientes y marcas (Luis, 2026-12-04) -->
-  <section class="contenedor space-y-14 py-16 sm:py-20">
+  <!-- Una sola franja (Luis, 2026-12-04) -->
+  <section class="contenedor py-16 sm:py-20">
     <div>
-      <p class="eyebrow">Clientes</p>
-      <h2 class="mt-2 text-[28px] font-extrabold sm:text-[32px]">Han confiado en nosotros</h2>
-      <div class="mt-6"><LogoStrip items={CLIENTS} /></div>
-    </div>
-    <div>
-      <p class="eyebrow">Marcas y proveedores</p>
-      <h2 class="mt-2 text-[28px] font-extrabold sm:text-[32px]">Lo que se usa en la industria venezolana</h2>
-      <div class="mt-6"><LogoStrip items={BRANDS} /></div>
+      <p class="eyebrow">Con quién trabajamos</p>
+      <h2 class="mt-2 text-[28px] font-extrabold sm:text-[32px]">Empresas y marcas con las que trabajamos</h2>
+      <div class="mt-6"><LogoStrip items={PARTNERS} /></div>
       <p class="mt-4 text-[13px] text-suave">Las marcas y logotipos pertenecen a sus respectivos dueños.</p>
     </div>
   </section>

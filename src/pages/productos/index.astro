@@ -13,7 +13,10 @@ import { MAIN_LINES, OTHER_LINES } from '../../data/site';
     <div class="grid gap-8">
       {MAIN_LINES.map((l, i) => (
         <a href={`/productos/${l.slug}`} class="group grid overflow-hidden rounded-xl border border-linea no-underline shadow-sm transition hover:shadow-lg md:grid-cols-[2fr_3fr]">
-          <Image src={l.photo} alt={l.photoAlt} widths={[500, 800]} sizes="(min-width: 768px) 40vw, 100vw" class="aspect-[16/10] h-full w-full object-cover md:aspect-auto" />
+          <!-- Alto fijo: las fotos verticales (transformador, tablero) no deben estirar la tarjeta -->
+          <div class="relative aspect-[16/10] md:aspect-auto md:min-h-[280px]">
+            <Image src={l.photo} alt={l.photoAlt} widths={[500, 800]} sizes="(min-width: 768px) 40vw, 100vw" class="absolute inset-0 h-full w-full object-cover" />
+          </div>
           <div class="flex flex-col justify-center gap-3 p-6 sm:p-8">
             <h2 class="text-[24px] font-extrabold">{l.name}</h2>
             <p class="text-suave">{l.intro}</p>
