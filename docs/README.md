@@ -13,6 +13,7 @@ Actualizado el 2026-12-04.
 | `docs/referencias/idea-oscar-2026-12-04.jpeg` | Idea de Oscar para el inicio (imagen hecha con IA) |
 | `assets-source/logo/` | Logo final (SVG, PNG, favicon) y el PNG original de 2020; ver su README |
 | `assets-source/original/` (750, **fuera del repo**) | PDF y PPTX «Marpi 2020» de Oscar |
+| `src/` | Sitio Astro: `data/site.ts` (datos y catálogo), `pages/`, `components/`, `assets/photos/` |
 | `maintenance/` | Página provisional «Sitio en construcción» (en producción desde el 4-dic) |
 | `deploy/` | `publish-maintenance.sh`, `rollback-release.sh`, `install-nginx.sh` y `uninstall-nginx.sh` (sudo), `nginx/` |
 | `PROMPT-ARRANQUE.md` | Texto para abrir la primera sesión de Claude en este proyecto |
@@ -23,7 +24,7 @@ Actualizado el 2026-12-04.
 - RIF, dirección y WhatsApp (+58 412 719 2580) confirmados por Luis el 4-dic. Faltan horario, líneas actuales, clientes y marcas.
 - **Logo aprobado** (4-dic): escudo redibujado en SVG, versiones horizontal, negativo, círculo y favicon.
 - **Sin precios** (4-dic): todo se cotiza; los conductores siguen el precio del cobre.
-- **Proyecto Astro sin crear.**
+- **Proyecto Astro creado** (4-dic): 11 páginas, sin publicar. Falta: datos pendientes (en ámbar), formulario con contact-api y publicación.
 - **DNS apunta al servidor** (A `@` = 147.182.146.51; `www` CNAME). MX nulo, SPF `-all` y DMARC `reject` se dejan igual (Marpi usa Gmail).
 - **En producción desde el 4-dic:** página provisional en https://representacionesmarpi.com, con server block `marpi-prod` y certificado Let's Encrypt propio (apex + www, renovación automática con el autenticador nginx). Sin formulario todavía.
 
@@ -34,6 +35,6 @@ Actualizado el 2026-12-04.
 2. Confirmar con Oscar lo que falta de `docs/investigacion.md` (horario, si hay almacén aparte, líneas actuales, clientes y permisos, marcas).
 3. ~~Logo~~ **Hecho y aprobado el 4-dic.**
 4. ~~Repositorio~~ **Hecho el 4-dic:** `lescalona1976/marpi-web` con deploy key y primer push.
-5. Proyecto Astro (patrón de alisotec-web, puerto 4324), páginas, formulario y capturas.
+5. ~~Proyecto Astro y páginas~~ **Primera versión el 4-dic.** Falta: completar datos pendientes, logos de clientes y marcas, formulario.
 6. Publicación del sitio Astro: `deploy/publish.sh` sobre el mismo `current`; alta de Marpi en contact-api (producción, por script de Luis), `include snippets/contact-api.conf` en `marpi-prod` y prueba real del formulario. Nginx y certificado ya están.
 7. Visibilidad: Search Console, perfil de Google Business y WhatsApp Business.

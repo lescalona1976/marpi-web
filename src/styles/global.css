@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Tipografía. Alojada en el propio servidor (public/fonts/), nunca por CDN.
+   Poppins (titulares, la misma del logo) + Inter (texto). Ambas SIL OFL.
+   ============================================================ */
+@font-face {
+  font-family: 'Poppins'; font-weight: 600; font-style: normal; font-display: swap;
+  src: url('/fonts/poppins/poppins-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins'; font-weight: 700; font-style: normal; font-display: swap;
+  src: url('/fonts/poppins/poppins-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins'; font-weight: 800; font-style: normal; font-display: swap;
+  src: url('/fonts/poppins/poppins-latin-800-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter'; font-weight: 100 900; font-style: normal; font-display: swap;
+  src: url('/fonts/inter/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+                 U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+                 U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter'; font-weight: 100 900; font-style: normal; font-display: swap;
+  src: url('/fonts/inter/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F,
+                 U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ============================================================
+   Tokens: los colores del logo.
+   - verde #7AC143: fondos y acentos. Sobre blanco NO sirve para texto (2,2:1).
+   - verde-texto #3D6E1C: el verde para texto o enlaces sobre blanco (5,9:1).
+   - carbon #3A3A3A: titulares, fondos oscuros. Texto carbón sobre verde: 5,2:1.
+   ============================================================ */
+@theme {
+  --color-verde: #7AC143;
+  --color-verde-texto: #3D6E1C;
+  --color-verde-claro: #EEF7E6;
+  --color-carbon: #3A3A3A;
+  --color-carbon-hondo: #2A2B29;
+  --color-tinta: #1F2120;
+  --color-suave: #555B57;
+  --color-linea: #DDE1DC;
+  --color-fondo: #F4F5F3;
+  --color-pendiente: #8A5A00;
+  --color-pendiente-fondo: #FFF4DC;
+
+  --font-display: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Base en su capa: así las utilidades (text-white, etc.) le ganan. */
+@layer base {
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { @apply bg-white font-sans text-tinta antialiased; font-size: 17px; line-height: 1.6; }
+h1, h2, h3 { @apply font-display text-carbon; line-height: 1.15; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--color-carbon); outline-offset: 2px; border-radius: 3px; }
+
+}
+
+@layer components {
+/* Botones */
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-display text-[15px] font-semibold no-underline transition; }
+.btn-verde { @apply bg-verde text-carbon hover:brightness-95; }
+.btn-carbon { @apply bg-carbon text-white hover:bg-tinta; }
+.btn-borde { @apply border-2 border-carbon text-carbon hover:bg-carbon hover:text-white; }
+.btn-borde-claro { @apply border-2 border-white/70 text-white hover:bg-white hover:text-carbon; }
+
+.eyebrow { @apply font-display text-[12px] font-bold uppercase tracking-[.14em] text-verde-texto; }
+.contenedor { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+.enlace { @apply font-semibold text-tinta underline decoration-verde decoration-2 underline-offset-4 hover:decoration-carbon; }
+
+/* Dato pendiente de confirmar con Oscar: visible en la vista previa. */
+.pendiente { @apply rounded bg-pendiente-fondo px-1.5 py-0.5 text-[.85em] font-medium text-pendiente; }
+}

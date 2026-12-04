@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { waLink, mailLink } from '../data/site';
+interface Props { title?: string; text?: string; waText?: string }
+const {
+  title = '¿Qué necesita? Le enviamos la cotización',
+  text = 'Escríbanos el producto, la cantidad y dónde lo necesita. No publicamos precios: el de los conductores sigue al cobre, que cambia todo el tiempo, y por eso cotizamos cada pedido al día.',
+  waText,
+} = Astro.props;
+---
+<section class="bg-verde">
+  <div class="contenedor flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between">
+    <div class="max-w-2xl">
+      <h2 class="text-[28px] font-extrabold sm:text-[32px]">{title}</h2>
+      <p class="mt-2 text-carbon/90">{text}</p>
+    </div>
+    <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+      <a class="btn btn-carbon" href={waLink(waText)}><Icon name="chat" /> Cotizar por WhatsApp</a>
+      <a class="btn btn-borde" href={mailLink()}><Icon name="mail" /> Por correo</a>
+    </div>
+  </div>
+</section>

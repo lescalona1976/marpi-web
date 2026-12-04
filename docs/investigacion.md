@@ -19,6 +19,8 @@ Recopilado el 2026-12-04. **Todo lo de la presentación es de 2020: confirmar co
 | Correo | representacionesmarpi@gmail.com | Presentación y Luis | Sin «n». Será el destino del formulario |
 | Dueño | Oscar Martínez | Luis | — |
 | Lema | «Excelencia en servicios» | Presentación | Opcional |
+| Horario | 8:00 a. m. a 6:00 p. m. | Luis (2026-12-04) | Hora confirmada; **días por confirmar** |
+| Almacén | La misma dirección de la presentación | Luis (2026-12-04) | Confirmado |
 | Dominio | representacionesmarpi.com, registrado el 2026-12-04 en Hostinger, vence el 2027-12-04 | RDAP | DNS estacionado (ver `README.md`) |
 
 ## A qué se dedica
@@ -40,6 +42,8 @@ Recopilado el 2026-12-04. **Todo lo de la presentación es de 2020: confirmar co
 - **Según Luis:** Coca-Cola, Cabel (Interamericana de Cables Venezuela, fabricante de cables de Valencia, del grupo Centelsa) y otros. «ecabel» era Cabel.
 - **La lámina «Clientes» de la presentación no se usa:** lista editoriales y distribuidoras de libros médicos, con RIF y nombres de personas, que no encajan con el giro. Parece copiada de otra presentación. **No copiar esos datos** a ningún lado.
 - Nombres o logos de clientes en el sitio: **solo con permiso de cada uno**.
+- **2026-12-04, Luis:** los clientes se pueden nombrar y mostrar con su logo (buscarlos en la web). Corrige el nombre: es «Ecabel» o similar **con K**, no «Cabel» (pendiente la grafía exacta). Dice que en los documentos hay más clientes: la única lista es la lámina de 2020 (editoriales de libros médicos), que no encaja con el giro; **se le preguntó antes de usarla**.
+- **Marcas:** Luis dice que se pueden mostrar y menciona «Maresa» y marcas de cable, pero **no hay lista de marcas en ningún documento** (ni en el PDF ni en el PPTX de 2020). Falta la lista.
 
 ## Logo
 

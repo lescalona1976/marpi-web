@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+import photo from '../assets/photos/copper-cables.jpg';
+import { SITE, PENDING } from '../data/site';
+---
+<Base title="Nosotros" description="Representaciones Marpi 2020, C.A.: suministro eléctrico industrial en Caracas para empresas, obras e industria.">
+  <PageHero eyebrow="Nosotros" title="Representaciones Marpi 2020, C.A." text={SITE.tagline} />
+
+  <section class="contenedor grid gap-12 py-16 lg:grid-cols-2 lg:items-center">
+    <div class="space-y-4 text-[18px]">
+      <p>Somos una empresa venezolana de <strong>suministro eléctrico industrial</strong>, con sede en Caracas. Atendemos a empresas, obras e industria: cables y conductores, transformadores, tableros y protecciones e iluminación, con materiales de construcción, repuestos de aire acondicionado, seguridad industrial y herramientas como complemento.</p>
+      <p>No vendemos al detal: <strong>cotizamos por proyecto o por volumen</strong>, con atención directa y el precio del día.</p>
+    </div>
+    <Image src={photo} alt="Cables de cobre de gran sección" widths={[600, 1000]} sizes="(min-width: 1024px) 50vw, 100vw" class="aspect-[4/3] w-full rounded-xl object-cover" />
+  </section>
+
+  <section class="bg-fondo">
+    <div class="contenedor grid gap-12 py-16 lg:grid-cols-2">
+      <div>
+        <h2 class="text-[26px] font-extrabold">Clientes</h2>
+        <p class="mt-3 text-suave">Entre las empresas a las que hemos suministrado:</p>
+        <ul class="mt-4 space-y-2 font-semibold">
+          <li>Coca-Cola</li>
+          <li>Ekabel <span class="pendiente font-normal">¿se escribe así?</span></li>
+          <li><span class="pendiente font-normal">{PENDING.clients}</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-[26px] font-extrabold">Datos de la empresa</h2>
+        <dl class="mt-4 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-3">
+          <dt class="text-suave">Razón social</dt><dd class="font-semibold">{SITE.name}</dd>
+          <dt class="text-suave">RIF</dt><dd class="font-semibold">{SITE.rif}</dd>
+          <dt class="text-suave">Dirección</dt><dd class="font-semibold">{SITE.address.street}, {SITE.address.locality}, {SITE.address.region}, zona postal {SITE.address.postalCode}</dd>
+          <dt class="text-suave">Horario</dt><dd class="font-semibold">{SITE.hours.open} a {SITE.hours.close} <span class="pendiente font-normal">{PENDING.hoursDays}</span></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <QuoteBand />
+</Base>

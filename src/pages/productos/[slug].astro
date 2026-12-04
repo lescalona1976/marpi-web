@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import QuoteBand from '../../components/QuoteBand.astro';
+import Icon from '../../components/Icon.astro';
+import { MAIN_LINES, waLink, type ProductLine } from '../../data/site';
+
+export function getStaticPaths() {
+  return MAIN_LINES.map((line) => ({ params: { slug: line.slug }, props: { line } }));
+}
+const { line } = Astro.props as { line: ProductLine };
+const others = MAIN_LINES.filter((l) => l.slug !== line.slug);
+const waText = `Hola, quisiera cotizar ${line.name.toLowerCase()}:\n- Producto / especificación:\n- Cantidad:\n- Lugar de entrega:`;
+---
+<Base title={line.name} description={`${line.name}: ${line.short} Cotización por WhatsApp con Representaciones Marpi, Caracas.`}>
+  <PageHero eyebrow="Productos" title={line.name} text={line.intro} />
+
+  <section class="contenedor grid gap-12 py-16 lg:grid-cols-[3fr_2fr]">
+    <div class="space-y-10">
+      <Image src={line.photo} alt={line.photoAlt} widths={[600, 900, 1300]} sizes="(min-width: 1024px) 60vw, 100vw" class="aspect-[16/10] w-full rounded-xl object-cover" />
+      <div>
+        <h2 class="text-[26px] font-extrabold">Qué suministramos</h2>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          {line.items.map((it) => (
+            <li class="flex gap-3 rounded-lg border border-linea p-4"><span aria-hidden="true" class="mt-2 h-2.5 w-2.5 shrink-0 rotate-45 bg-verde"></span>{it}</li>
+          ))}
+        </ul>
+        <p class="mt-4 text-[15px] text-suave">¿Busca algo que no está en la lista? Pregúntenos.</p>
+      </div>
+      {line.photo2 && <Image src={line.photo2} alt={line.photo2Alt ?? ''} widths={[600, 900, 1300]} sizes="(min-width: 1024px) 60vw, 100vw" class="aspect-[16/9] w-full rounded-xl object-cover" />}
+    </div>
+
+    <aside class="lg:sticky lg:top-24 lg:self-start">
+      <div class="rounded-xl border-t-4 border-verde bg-fondo p-6 sm:p-8">
+        <h2 class="text-[22px] font-extrabold">Para cotizar, envíenos</h2>
+        <ul class="mt-4 space-y-2">
+          {line.quoteHints.map((h) => <li class="flex gap-2"><Icon name="arrow" class="mt-1 h-4 w-4 shrink-0 text-verde-texto" />{h}</li>)}
+        </ul>
+        <p class="mt-4 text-[14px] text-suave">Los precios cambian con el mercado (el cobre, sobre todo), así que cotizamos cada pedido al día.</p>
+        <a class="btn btn-verde mt-6 w-full" href={waLink(waText)}><Icon name="chat" /> Cotizar por WhatsApp</a>
+      </div>
+      <nav aria-label="Otras líneas" class="mt-8">
+        <h2 class="font-display text-[13px] font-bold uppercase tracking-[.14em] text-suave">Otras líneas</h2>
+        <ul class="mt-3 space-y-2">
+          {others.map((o) => <li><a class="enlace" href={`/productos/${o.slug}`}>{o.name}</a></li>)}
+          <li><a class="enlace" href="/productos/otros-suministros">Otros suministros</a></li>
+        </ul>
+      </nav>
+    </aside>
+  </section>
+  <QuoteBand waText={waText} />
+</Base>

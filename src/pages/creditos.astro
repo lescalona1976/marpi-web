@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import credits from '../data/photo-credits.json';
+---
+<Base title="Créditos de imágenes" description="Autores y licencias de las fotografías del sitio.">
+  <PageHero title="Créditos de imágenes" text="Las fotografías vienen de Wikimedia Commons. Gracias a sus autores." />
+  <section class="contenedor py-14">
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[640px] text-left text-[15px]">
+        <thead><tr class="text-suave"><th class="py-2 pr-4 font-semibold">Foto</th><th class="py-2 pr-4 font-semibold">Autor</th><th class="py-2 font-semibold">Licencia</th></tr></thead>
+        <tbody>
+          {credits.map((c) => (
+            <tr class="border-t border-linea align-top">
+              <td class="py-3 pr-4"><a class="enlace" href={c.source}>{c.title}</a></td>
+              <td class="py-3 pr-4">{c.author}</td>
+              <td class="py-3">{c.licenseUrl ? <a class="enlace" href={c.licenseUrl}>{c.license}</a> : c.license}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-6 text-[14px] text-suave">Las fotos se recortaron y redimensionaron para el sitio. Las de licencia CC BY-SA mantienen esa licencia.</p>
+  </section>
+</Base>

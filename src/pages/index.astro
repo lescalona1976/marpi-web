@@ -1,0 +1,119 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+import hero from '../assets/photos/hero-cable-reels.jpg';
+import { MAIN_LINES, OTHER_LINES, waLink, PENDING } from '../data/site';
+
+const steps = [
+  { t: 'Nos escribe', d: 'Por WhatsApp o correo: producto, cantidad y lugar de entrega.' },
+  { t: 'Revisamos', d: 'Especificaciones y disponibilidad con nuestros proveedores.' },
+  { t: 'Le cotizamos', d: 'Le enviamos la cotización con el precio del día.' },
+  { t: 'Entrega', d: 'Coordinamos la entrega del pedido.', pending: PENDING.delivery },
+];
+---
+<Base title="Representaciones Marpi · Suministro eléctrico industrial en Caracas"
+      description="Cables y conductores, transformadores, tableros y protecciones e iluminación para empresas, obras e industria en Venezuela. Cotización por WhatsApp.">
+
+  <!-- Portada: fondo carbón con franjas verdes y foto recortada en diagonal (idea de Oscar) -->
+  <section class="relative overflow-hidden bg-carbon text-white">
+    <div class="absolute inset-y-0 right-0 hidden w-[52%] lg:block">
+      <Image src={hero} alt="Bobinas de cable eléctrico de potencia en un patio de obra" widths={[800, 1200, 1600]}
+             sizes="52vw" loading="eager" fetchpriority="high"
+             class="h-full w-full object-cover [clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)]" />
+      <div aria-hidden="true" class="absolute inset-y-0 left-[4%] w-10 skew-x-[-10deg] bg-verde"></div>
+      <div aria-hidden="true" class="absolute inset-y-0 left-[11%] w-3 skew-x-[-10deg] bg-verde/60"></div>
+    </div>
+    <div class="contenedor relative grid py-16 sm:py-20 lg:min-h-[520px] lg:grid-cols-2 lg:items-center">
+      <div>
+        <p class="font-display text-[12px] font-bold uppercase tracking-[.14em] text-verde">Ferretería eléctrica industrial · Caracas</p>
+        <h1 class="mt-3 text-[36px] font-extrabold text-white sm:text-[50px]">Suministro eléctrico para su empresa, obra o planta</h1>
+        <p class="mt-4 max-w-xl text-[18px] text-white/80">Cables y conductores, transformadores, tableros y protecciones e iluminación. Cotizamos por proyecto o por volumen, con atención directa.</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a class="btn btn-verde" href={waLink()}><Icon name="chat" /> Solicitar cotización</a>
+          <a class="btn btn-borde-claro" href="/productos">Ver productos <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+    <Image src={hero} alt="" widths={[600, 900]} sizes="100vw" class="h-56 w-full object-cover lg:hidden" />
+  </section>
+
+  <!-- Líneas principales -->
+  <section class="contenedor py-16 sm:py-20">
+    <p class="eyebrow">Productos</p>
+    <h2 class="mt-2 text-[30px] font-extrabold sm:text-[36px]">Lo que suministramos</h2>
+    <p class="mt-2 max-w-2xl text-suave">El foco está en lo eléctrico. Si no ve lo que busca, pregúntenos: lo conseguimos.</p>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {MAIN_LINES.map((l) => (
+        <a href={`/productos/${l.slug}`} class="group flex flex-col overflow-hidden rounded-xl border border-linea bg-white no-underline shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
+          <Image src={l.photo} alt={l.photoAlt} widths={[400, 700]} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" class="aspect-[4/3] w-full object-cover" />
+          <div class="flex flex-1 flex-col gap-1 border-t-4 border-verde p-5">
+            <h3 class="text-[19px] font-bold">{l.name}</h3>
+            <p class="flex-1 text-[15px] text-suave">{l.short}</p>
+            <span class="mt-3 inline-flex items-center gap-1 font-display text-[14px] font-semibold text-verde-texto">Ver y cotizar <Icon name="arrow" class="h-4 w-4 transition group-hover:translate-x-1" /></span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-10 rounded-xl border border-linea bg-fondo p-6 sm:p-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <h3 class="text-[20px] font-bold">Otros suministros</h3>
+        <a class="enlace text-[15px]" href="/productos/otros-suministros">Ver todos</a>
+      </div>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {OTHER_LINES.map((o) => (
+          <li class="flex items-center gap-3">
+            <Image src={o.photo} alt="" widths={[120]} sizes="56px" class="h-14 w-14 shrink-0 rounded-lg object-cover" />
+            <span class="font-semibold leading-snug">{o.name}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Cómo trabajamos: es una secuencia real, por eso va numerada -->
+  <section class="bg-fondo">
+    <div class="contenedor py-16 sm:py-20">
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2 class="mt-2 text-[30px] font-extrabold sm:text-[36px]">De la solicitud a la entrega</h2>
+      <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((s, i) => (
+          <li class="border-l-4 border-verde pl-5">
+            <span class="font-display text-[28px] font-extrabold text-carbon/25">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="mt-1 text-[18px] font-bold">{s.t}</h3>
+            <p class="mt-1 text-[15px] text-suave">{s.d}</p>
+            {s.pending && <p class="mt-2"><span class="pendiente">{s.pending}</span></p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Clientes y marcas: a la espera de la lista de Oscar -->
+  <section class="contenedor py-16 sm:py-20">
+    <div class="grid gap-12 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow">Clientes</p>
+        <h2 class="mt-2 text-[28px] font-extrabold">Han confiado en nosotros</h2>
+        <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <li class="flex h-20 items-center justify-center rounded-lg border border-linea font-display font-bold text-carbon">Coca-Cola</li>
+          <li class="flex h-20 flex-col items-center justify-center gap-1 rounded-lg border border-linea px-2 text-center font-display font-bold text-carbon">Ekabel <span class="pendiente font-sans text-[11px]">¿se escribe así?</span></li>
+          <li class="flex h-20 items-center justify-center rounded-lg border border-dashed border-pendiente/40 bg-pendiente-fondo/50 px-2 text-center text-[13px] text-pendiente">{PENDING.clients}</li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">Marcas</p>
+        <h2 class="mt-2 text-[28px] font-extrabold">Marcas que manejamos</h2>
+        <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {[1, 2, 3].map(() => (
+            <li class="flex h-20 items-center justify-center rounded-lg border border-dashed border-pendiente/40 bg-pendiente-fondo/50 px-2 text-center text-[13px] text-pendiente">{PENDING.brands}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <QuoteBand />
+</Base>

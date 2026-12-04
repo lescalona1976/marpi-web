@@ -2,6 +2,15 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-04 (viernes, tarde): proyecto Astro, primera versión (sin publicar)
+
+- **Datos de Luis:** horario 8:00 a 18:00 (días por confirmar); almacén en la misma dirección; clientes y marcas se pueden mostrar. Dudas abiertas: grafía de «Ekabel», si la lista de editoriales médicas de 2020 son clientes reales, y la lista de marcas (no está en ningún documento).
+- **Proyecto Astro 7.4.14** + Tailwind 4.3.5 en la raíz, puerto 4324. Páginas: inicio, productos, una por línea principal (4), otros suministros, nosotros, contacto, créditos de imágenes, 404. Datos en `src/data/site.ts`; lo no confirmado sale en ámbar (`PENDING`).
+- **Diseño:** colores y logo de Marpi, Poppins + Inter alojadas en el servidor, portada carbón con franjas verdes y foto en diagonal (idea de Oscar). Sin precios: «Cotizar por WhatsApp» con mensaje prellenado por línea. Botón flotante de WhatsApp. Sin JavaScript.
+- **Fotos:** Unsplash bloquea navegadores automáticos (403) y su API no oficial la frenó el clasificador; se usó **Wikimedia Commons** (API oficial). 11 fotos CC0, dominio público, CC BY o CC BY-SA, con autor y licencia en `src/data/photo-credits.json` y la página `/creditos`.
+- **Certificación:** `npm run build` (11 páginas) + preview; capturas de todas las páginas a 1280 y 390 px sin errores ni desbordes. Corregido: los estilos base iban fuera de `@layer` y pisaban las utilidades (títulos del pie invisibles). Revisión: https://claude.ai/artifact/6qzTTwYehEEKnZUBSHznFN
+- `deploy/publish.sh` adaptado de alisotec-web (no se ha corrido). El formulario y contact-api quedan para después.
+
 ## 2026-12-04 (viernes, tarde): logo aprobado y sin precios
 
 - **Logo aprobado** por Luis (dice que a Oscar le va a gustar).

@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import QuoteBand from '../../components/QuoteBand.astro';
+import Icon from '../../components/Icon.astro';
+import { MAIN_LINES, OTHER_LINES } from '../../data/site';
+---
+<Base title="Productos" description="Cables y conductores, transformadores, tableros y protecciones, iluminación y otros suministros industriales. Cotización por WhatsApp.">
+  <PageHero eyebrow="Productos" title="Suministro eléctrico industrial"
+            text="Cuatro líneas principales y suministros complementarios. Todo se cotiza: escríbanos qué necesita." />
+  <section class="contenedor py-16">
+    <div class="grid gap-8">
+      {MAIN_LINES.map((l, i) => (
+        <a href={`/productos/${l.slug}`} class="group grid overflow-hidden rounded-xl border border-linea no-underline shadow-sm transition hover:shadow-lg md:grid-cols-[2fr_3fr]">
+          <Image src={l.photo} alt={l.photoAlt} widths={[500, 800]} sizes="(min-width: 768px) 40vw, 100vw" class="aspect-[16/10] h-full w-full object-cover md:aspect-auto" />
+          <div class="flex flex-col justify-center gap-3 p-6 sm:p-8">
+            <h2 class="text-[24px] font-extrabold">{l.name}</h2>
+            <p class="text-suave">{l.intro}</p>
+            <ul class="flex flex-wrap gap-2">{l.items.slice(0, 4).map((it) => <li class="rounded-full bg-fondo px-3 py-1 text-[13px] text-carbon">{it}</li>)}</ul>
+            <span class="inline-flex items-center gap-1 font-display text-[15px] font-semibold text-verde-texto">Ver y cotizar <Icon name="arrow" class="h-4 w-4 transition group-hover:translate-x-1" /></span>
+          </div>
+        </a>
+      ))}
+      <a href="/productos/otros-suministros" class="group rounded-xl border border-linea bg-fondo p-6 no-underline transition hover:shadow-lg sm:p-8">
+        <h2 class="text-[24px] font-extrabold">Otros suministros</h2>
+        <p class="mt-2 text-suave">{OTHER_LINES.map((o) => o.name).join(' · ')}</p>
+        <span class="mt-3 inline-flex items-center gap-1 font-display text-[15px] font-semibold text-verde-texto">Ver <Icon name="arrow" class="h-4 w-4 transition group-hover:translate-x-1" /></span>
+      </a>
+    </div>
+  </section>
+  <QuoteBand />
+</Base>

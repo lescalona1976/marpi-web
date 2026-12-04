@@ -1,0 +1,40 @@
+---
+import LogoNeg from '../assets/brand/marpi-horizontal-negativo.svg';
+import { SITE, NAV, MAIN_LINES, waLink, PENDING } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="bg-carbon-hondo text-[15px] text-white/75">
+  <div class="contenedor grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div class="space-y-4">
+      <LogoNeg class="h-12 w-auto" aria-label={SITE.name} />
+      <p class="max-w-sm">Suministro eléctrico industrial en Caracas. Cotización por proyecto o por volumen.</p>
+      <p class="text-white/55">{SITE.name}<br />RIF {SITE.rif}</p>
+    </div>
+    <div>
+      <h2 class="mb-3 font-display text-[13px] font-bold uppercase tracking-[.14em] text-white">Productos</h2>
+      <ul class="space-y-2">
+        {MAIN_LINES.map((l) => <li><a class="no-underline hover:text-white" href={`/productos/${l.slug}`}>{l.name}</a></li>)}
+        <li><a class="no-underline hover:text-white" href="/productos/otros-suministros">Otros suministros</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="mb-3 font-display text-[13px] font-bold uppercase tracking-[.14em] text-white">Contacto</h2>
+      <ul class="space-y-2">
+        <li><a class="no-underline hover:text-white" href={waLink()}>WhatsApp {SITE.whatsapp.display}</a></li>
+        {SITE.phones.map((p) => <li><a class="no-underline hover:text-white" href={`tel:${p.tel}`}>{p.display}</a></li>)}
+        <li><a class="no-underline hover:text-white" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li>{SITE.hours.open} a {SITE.hours.close} <span class="pendiente">{PENDING.hoursDays}</span></li>
+        <li>{SITE.address.locality}, {SITE.address.country}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="contenedor flex flex-wrap items-center justify-between gap-3 py-5 text-[13px] text-white/50">
+      <span>© {year} {SITE.name}</span>
+      <nav aria-label="Pie" class="flex gap-5">
+        {NAV.slice(1).map((n) => <a class="no-underline hover:text-white" href={n.href}>{n.label}</a>)}
+        <a class="no-underline hover:text-white" href="/creditos">Créditos de imágenes</a>
+      </nav>
+    </div>
+  </div>
+</footer>

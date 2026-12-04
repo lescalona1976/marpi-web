@@ -1,0 +1,16 @@
+---
+/** Íconos de trazo simple, dibujados acá para no cargar librerías. */
+interface Props { name: 'chat' | 'phone' | 'mail' | 'pin' | 'clock' | 'arrow' | 'menu'; class?: string }
+const { name, class: cls = 'h-5 w-5' } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  chat: 'M4 5h16v11H8l-4 4V5z M8 9h8 M8 12h5',
+  phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z',
+  mail: 'M3 6h18v12H3z M3 6l9 7 9-7',
+  pin: 'M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z M12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2',
+  arrow: 'M5 12h14 M13 6l6 6-6 6',
+  menu: 'M4 7h16 M4 12h16 M4 17h16',
+};
+---
+<svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>

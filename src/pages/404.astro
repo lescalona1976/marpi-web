@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Base title="Página no encontrada" description="La página que busca no existe." noindex>
+  <PageHero title="Esta página no existe" text="Puede que el enlace esté mal escrito o que la página se haya movido." />
+  <section class="contenedor flex flex-wrap gap-3 py-14">
+    <a class="btn btn-verde" href="/">Ir al inicio</a>
+    <a class="btn btn-borde" href="/productos">Ver productos</a>
+  </section>
+</Base>

@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, PENDING, waLink, mailLink } from '../data/site';
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${SITE.address.street}, ${SITE.address.locality}, Venezuela`)}`;
+---
+<Base title="Contacto y cotizaciones" description="Solicite su cotización por WhatsApp (+58 412 719 2580), teléfono o correo. Representaciones Marpi, Caracas.">
+  <PageHero eyebrow="Contacto" title="Solicite su cotización"
+            text="La forma más rápida es WhatsApp. Cuéntenos el producto, la cantidad y dónde lo necesita." />
+
+  <section class="contenedor grid gap-10 py-16 lg:grid-cols-[3fr_2fr]">
+    <div class="space-y-6">
+      <a href={waLink()} class="flex flex-col gap-4 rounded-xl bg-verde p-6 no-underline sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div>
+          <p class="font-display text-[13px] font-bold uppercase tracking-[.14em] text-carbon/80">WhatsApp</p>
+          <p class="font-display text-[28px] font-extrabold text-carbon sm:text-[32px]">{SITE.whatsapp.display}</p>
+        </div>
+        <span class="btn btn-carbon"><Icon name="chat" /> Escribir ahora</span>
+      </a>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-linea p-6">
+          <h2 class="flex items-center gap-2 text-[18px] font-bold"><Icon name="phone" class="h-5 w-5 text-verde-texto" /> Teléfonos</h2>
+          <ul class="mt-3 space-y-1">{SITE.phones.map((p) => <li><a class="enlace" href={`tel:${p.tel}`}>{p.display}</a></li>)}</ul>
+        </div>
+        <div class="rounded-xl border border-linea p-6">
+          <h2 class="flex items-center gap-2 text-[18px] font-bold"><Icon name="mail" class="h-5 w-5 text-verde-texto" /> Correo</h2>
+          <p class="mt-3"><a class="enlace break-all" href={mailLink()}>{SITE.email}</a></p>
+        </div>
+        <div class="rounded-xl border border-linea p-6">
+          <h2 class="flex items-center gap-2 text-[18px] font-bold"><Icon name="clock" class="h-5 w-5 text-verde-texto" /> Horario</h2>
+          <p class="mt-3">{SITE.hours.open} a {SITE.hours.close}</p>
+          <p class="mt-1"><span class="pendiente">{PENDING.hoursDays}</span></p>
+        </div>
+        <div class="rounded-xl border border-linea p-6">
+          <h2 class="flex items-center gap-2 text-[18px] font-bold"><Icon name="pin" class="h-5 w-5 text-verde-texto" /> Dirección</h2>
+          <p class="mt-3">{SITE.address.street}, {SITE.address.locality}, {SITE.address.region}</p>
+          <p class="mt-2"><a class="enlace text-[15px]" href={mapUrl}>Ver en el mapa</a></p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="rounded-xl border-t-4 border-verde bg-fondo p-6 sm:p-8 lg:self-start">
+      <h2 class="text-[22px] font-extrabold">Qué incluir en su solicitud</h2>
+      <ol class="mt-4 list-decimal space-y-2 pl-5">
+        <li>Producto y especificación (por ejemplo, tipo de cable, calibre y número de conductores)</li>
+        <li>Cantidad (metros, bobinas o unidades)</li>
+        <li>Lugar de entrega</li>
+        <li>Nombre de la empresa y persona de contacto</li>
+      </ol>
+      <p class="mt-4 text-[14px] text-suave">No publicamos precios: cambian con el mercado, sobre todo el del cobre. Cada cotización sale con el precio del día.</p>
+    </aside>
+  </section>
+</Base>

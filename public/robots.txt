@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://representacionesmarpi.com/sitemap-index.xml

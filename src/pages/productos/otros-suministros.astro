@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import QuoteBand from '../../components/QuoteBand.astro';
+import Icon from '../../components/Icon.astro';
+import { OTHER_LINES, waLink } from '../../data/site';
+---
+<Base title="Otros suministros" description="Materiales de construcción, repuestos de aire acondicionado, seguridad industrial y herramientas. Cotización por WhatsApp.">
+  <PageHero eyebrow="Productos" title="Otros suministros"
+            text="Complementos para la obra y el mantenimiento, en el mismo pedido que su material eléctrico." />
+  <section class="contenedor grid gap-6 py-16 sm:grid-cols-2">
+    {OTHER_LINES.map((o) => (
+      <article class="overflow-hidden rounded-xl border border-linea shadow-sm">
+        <Image src={o.photo} alt={o.photoAlt} widths={[500, 800]} sizes="(min-width: 640px) 50vw, 100vw" class="aspect-[16/9] w-full object-cover" />
+        <div class="space-y-2 border-t-4 border-verde p-6">
+          <h2 class="text-[22px] font-extrabold">{o.name}</h2>
+          <p class="text-suave">{o.desc}</p>
+          <a class="inline-flex items-center gap-1 font-display text-[15px] font-semibold text-verde-texto no-underline" href={waLink(`Hola, quisiera cotizar ${o.name.toLowerCase()}:`)}>
+            <Icon name="chat" class="h-4 w-4" /> Cotizar por WhatsApp</a>
+        </div>
+      </article>
+    ))}
+  </section>
+  <QuoteBand />
+</Base>
