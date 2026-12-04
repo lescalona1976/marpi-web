@@ -24,7 +24,7 @@ Actualizado el 2026-12-04.
 - RIF, dirección y WhatsApp (+58 412 719 2580) confirmados por Luis el 4-dic. Faltan horario, líneas actuales, clientes y marcas.
 - **Logo aprobado** (4-dic): escudo redibujado en SVG, versiones horizontal, negativo, círculo y favicon.
 - **Sin precios** (4-dic): todo se cotiza; los conductores siguen el precio del cobre.
-- **Proyecto Astro creado** (4-dic): 11 páginas, sin publicar. Datos completos (4-dic, tarde). Falta: formulario con contact-api y publicación.
+- **Sitio Astro en el aire** desde el 4-dic (13:33): 11 páginas. Publicar: `bash deploy/publish.sh`; volver atrás: `bash deploy/rollback-release.sh`. Falta: formulario con contact-api.
 - **DNS apunta al servidor** (A `@` = 147.182.146.51; `www` CNAME). MX nulo, SPF `-all` y DMARC `reject` se dejan igual (Marpi usa Gmail).
 - **En producción desde el 4-dic:** página provisional en https://representacionesmarpi.com, con server block `marpi-prod` y certificado Let's Encrypt propio (apex + www, renovación automática con el autenticador nginx). Sin formulario todavía.
 
@@ -35,6 +35,6 @@ Actualizado el 2026-12-04.
 2. Confirmar con Oscar lo que falta de `docs/investigacion.md` (horario, si hay almacén aparte, líneas actuales, clientes y permisos, marcas).
 3. ~~Logo~~ **Hecho y aprobado el 4-dic.**
 4. ~~Repositorio~~ **Hecho el 4-dic:** `lescalona1976/marpi-web` con deploy key y primer push.
-5. ~~Proyecto Astro y páginas~~ **Primera versión el 4-dic.** Clientes y marcas con logos el 4-dic. Falta: formulario y publicación.
+5. ~~Proyecto Astro y páginas~~ **Primera versión el 4-dic.** Clientes y marcas con logos y **publicado** el 4-dic. Falta: formulario.
 6. Publicación del sitio Astro: `deploy/publish.sh` sobre el mismo `current`; alta de Marpi en contact-api (producción, por script de Luis), `include snippets/contact-api.conf` en `marpi-prod` y prueba real del formulario. Nginx y certificado ya están.
 7. Visibilidad: Search Console, perfil de Google Business y WhatsApp Business.

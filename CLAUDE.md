@@ -2,7 +2,7 @@
 
 Sitio de **Representaciones Marpi 2020, C.A.** (`representacionesmarpi.com`): ferretería eléctrica industrial en Caracas, de **Oscar Martínez**, amigo de Luis Escalona. El sitio es un **regalo de Luis**: todo debe ser sin costo de servicios (correo en Gmail, hosting en el droplet stelliscorp).
 
-Estado al 2026-12-04: **página provisional en producción** en https://representacionesmarpi.com (server block `marpi-prod`, certificado Let's Encrypt propio para apex + www, renovación con el autenticador nginx). **Sitio Astro en desarrollo** (primera versión el 2026-12-04, sin publicar; `npm run dev` en el puerto 4324). Proyecto abierto el 2026-12-04; antes se trabajó en la sesión de `/home/lescalona`.
+Estado al 2026-12-04: **sitio Astro en producción desde las 13:33** (antes, página provisional) en https://representacionesmarpi.com (server block `marpi-prod`, certificado Let's Encrypt propio para apex + www, renovación con el autenticador nginx). Publicar con `bash deploy/publish.sh` (sin sudo); volver atrás con `bash deploy/rollback-release.sh`. Desarrollo: `npm run dev` en el puerto 4324. Proyecto abierto el 2026-12-04; antes se trabajó en la sesión de `/home/lescalona`.
 
 ## Página provisional («Sitio en construcción») — hecha el 2026-12-04
 
@@ -12,7 +12,8 @@ Estado al 2026-12-04: **página provisional en producción** en https://represen
 
 ## Decisiones pendientes (preguntar de a una)
 - Fotos reales de Oscar (almacén, mercancía), cuando las tenga.
-- Formulario de cotización con contact-api (requiere aprobación de Luis) y publicación del sitio en lugar de la página provisional.
+- Formulario de cotización con contact-api (requiere aprobación de Luis).
+- Créditos de imágenes: Luis preferiría quitarlos; solo se puede si se cambian las 8 fotos CC BY / CC BY-SA por otras de dominio público.
 
 Antes de trabajar, lee en este orden:
 1. `docs/README.md`: estado, pendientes y dónde está cada cosa.

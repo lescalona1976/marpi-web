@@ -4,6 +4,9 @@ Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
 ## 2026-12-04 (viernes, tarde): ajustes de Luis y salida al aire
 
+- **Sitio Astro en el aire a las 13:33** con el visto bueno de Luis: `deploy/publish.sh` → `releases/20261204_133346`, reemplaza a la página provisional (queda en `releases/` para volver atrás). Verificado desde rdp.alicanto: las 10 páginas 200, 404 correcto, sitemap y robots, HTTP y www redirigen; alisotec.com y stelliscorp.com sin cambios. Capturas en vivo sin errores.
+- Corregido después de publicar: en celular, las franjas verdes de las cabeceras interiores tapaban el texto; ahora se ocultan en pantallas chicas (republicado).
+
 - **Una sola franja** «Empresas y marcas con las que trabajamos» (Coca-Cola, Siemens, Philips, Ekabel, Cabel, Maresa). Luis no quería separar clientes de marcas; el título neutro evita dar a entender que Siemens o Philips son clientes.
 - **Dirección en el sitio:** «Av. José Félix Rivas, Caracas, Miranda, zona postal 1073» (sin casa ni sector, pedido de Luis).
 - **Fotos verticales** (transformador, tablero) estiraban las tarjetas de /productos: alto fijo. Las capturas ahora recorren la página para cargar las imágenes diferidas y revisan que todas carguen.
