@@ -29,7 +29,7 @@ Actualizado el 2026-12-04.
 1. Luis revisa la propuesta. Oscar mandó su idea (`docs/referencias/`): definir catálogo con precios o «Cotizar».
 2. Confirmar con Oscar los datos de `docs/investigacion.md` (RIF vigente, dirección, cuál número es WhatsApp, horario, líneas actuales, clientes y permisos, marcas).
 3. Redibujar el logo en SVG y aprobarlo.
-4. Repositorio: Luis crea `lescalona1976/marpi-web` (privado, vacío) y agrega la deploy key `~/.ssh/github_marpi.pub` con escritura. Después, primer push.
+4. ~~Repositorio~~ **Hecho el 4-dic:** `lescalona1976/marpi-web` con deploy key y primer push.
 5. Proyecto Astro (patrón de alisotec-web, puerto 4324), páginas, formulario y capturas.
-6. Publicación, con aprobación de Luis y por script: server block de Nginx, certificado, alta de Marpi en contact-api (producción), cambio del A en Hostinger y prueba real del formulario.
+6. Publicación, con aprobación de Luis y por script: server block de Nginx, certificado, alta de Marpi en contact-api (producción), y prueba real del formulario (el A en Hostinger ya está cambiado).
 7. Visibilidad: Search Console, perfil de Google Business y WhatsApp Business.
