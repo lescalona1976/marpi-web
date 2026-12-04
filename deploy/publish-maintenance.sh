@@ -26,7 +26,7 @@ cp "$REL/index.html" "$REL/404.html"
 printf 'User-agent: *\nAllow: /\n' > "$REL/robots.txt"
 chmod -R g+rX,o+rX "$REL"
 
-for f in index.html 404.html logo-marpi.png robots.txt; do
+for f in index.html 404.html marpi-horizontal.svg favicon.ico favicon.svg apple-touch-icon.png robots.txt; do
   [ -s "$REL/$f" ] || { echo "      ✗ falta $f. No se publica." >&2; rm -rf "$REL"; exit 1; }
 done
 echo "      archivos presentes ✓"

@@ -2,6 +2,13 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-04 (viernes, tarde): logo decidido y archivos finales
+
+- **Maqueta de usos** (https://claude.ai/artifact/MuvkHAVG51CYdHM3YoNBkp): escudo 2020, círculo de Oscar y una mezcla, en siete lugares. El círculo de Oscar resultó ser el mismo escudo dentro de un aro verde.
+- **Decisión de Luis:** las recomendaciones de la maqueta. Escudo + «MARPI» para el sitio y los documentos (en negativo sobre oscuro), escudo solo para el favicon, círculo para WhatsApp, Google, redes, bordado y sellos.
+- **Archivos finales** en `assets-source/logo/` (ver su README): escudo redibujado sobre las coordenadas del PNG (comprobado por superposición), texto en Poppins convertido a trazos con opentype.js, PNG con Playwright y `favicon.ico` con PNG embebidos. Revisión: https://claude.ai/artifact/TBM6hkk5Qpf3uLEehFTpgG
+- **Página provisional:** lleva el logo horizontal nuevo y el favicon (`marpi-horizontal.svg`, nombre nuevo, por la caché de un año del PNG viejo). **Preparada, sin publicar**: espera el visto bueno de Luis.
+
 ## 2026-12-04 (viernes, tarde): página provisional publicada con su certificado
 
 - **Datos confirmados por Luis:** WhatsApp de Oscar **+58 412 719 2580**; RIF J-40875161-5 y dirección sin cambios.

@@ -8,8 +8,9 @@
 <!-- Página provisional: que no se indexe "en construcción"; el sitio definitivo quita esta línea. -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#3A3A3A">
-<!-- Sin favicon todavía (pendiente el logo en SVG): evita la petición a /favicon.ico. -->
-<link rel="icon" href="data:,">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   /* Colores del logo de 2020. El verde no se usa para texto sobre blanco (contraste 2,2:1). */
   :root {
@@ -35,7 +36,7 @@
     border-radius: 14px; box-shadow: 0 12px 32px rgba(58, 58, 58, .08); overflow: hidden;
   }
   .cabeza { padding: 36px 40px 28px; border-bottom: 1px solid var(--linea); }
-  .logo { display: block; width: 260px; max-width: 100%; height: auto; }
+  .logo { display: block; width: 280px; max-width: 100%; height: auto; }
   .estado {
     display: inline-flex; align-items: center; gap: 8px; margin-top: 24px;
     padding: 5px 12px; border-radius: 999px; background: #EEF7E6; color: #2F5418;
@@ -87,7 +88,7 @@
 <main>
   <article class="tarjeta">
     <header class="cabeza">
-      <img class="logo" src="/logo-marpi.png" width="354" height="144"
+      <img class="logo" src="/marpi-horizontal.svg" width="402" height="120"
            alt="Representaciones Marpi 2020, C.A.">
       <p class="estado">Sitio en construcción</p>
       <h1>Suministro eléctrico industrial</h1>

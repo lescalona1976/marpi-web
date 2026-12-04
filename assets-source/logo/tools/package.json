@@ -1,0 +1,7 @@
+{
+  "name": "marpi-logo-tools",
+  "private": true,
+  "type": "module",
+  "description": "Genera los SVG y PNG del logo de Marpi. Ver assets-source/logo/README.md",
+  "dependencies": { "opentype.js": "1.3.4", "@fontsource/poppins": "5.0.14" }
+}
