@@ -13,13 +13,14 @@ Estado al 2026-12-04: **sitio Astro en producción desde las 13:33** (antes, pá
 ## Decisiones pendientes (preguntar de a una)
 - Fotos reales de Oscar (almacén, mercancía), cuando las tenga.
 - Formulario de cotización con contact-api (requiere aprobación de Luis).
-- Créditos de imágenes: Luis preferiría quitarlos; solo se puede si se cambian las 8 fotos CC BY / CC BY-SA por otras de dominio público.
+- Créditos de imágenes: Luis preferiría quitarlos; solo se puede si se cambian las 10 fotos CC BY / CC BY-SA por otras de dominio público.
 
 Antes de trabajar, lee en este orden:
-1. `docs/README.md`: estado, pendientes y dónde está cada cosa.
-2. `docs/bitacora.md`: lo último arriba.
-3. `docs/investigacion.md`: datos de la empresa, qué está confirmado y qué no.
-4. `docs/propuesta-marpi.html`: brochure, maqueta y plan aprobado como punto de partida.
+1. `docs/PENDIENTES.md`: lo que falta.
+2. `docs/README.md`: estado y dónde está cada cosa.
+3. `docs/bitacora.md`: lo último arriba.
+4. `docs/investigacion.md`: datos de la empresa, qué está confirmado y qué no.
+5. Según la tarea: `docs/ARCHITECTURE.md`, `DEPLOY.md`, `ASSETS.md`, `DNS.md`.
 
 ## Decisiones tomadas
 - **Logo (2026-12-04, aprobado por Luis; dice que a Oscar le va a gustar):** el escudo de 2020 es la marca; el círculo de Oscar es su versión para espacios redondos. Qué archivo va en cada lugar: `assets-source/logo/README.md`.

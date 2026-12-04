@@ -2,6 +2,12 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-04 (viernes, ~13:45): cierre de la sesión
+
+- Documentación al estilo de alisotec-web y stelliscorp-web: `PENDIENTES.md`, `ARCHITECTURE.md`, `DEPLOY.md`, `DNS.md`, `ASSETS.md`, `CHANGELOG.md` y `SESSION_2026-12-04.md`. `CLAUDE.md` apunta a `PENDIENTES.md` como primera lectura.
+- **Corrección:** se le dijo a Luis que 8 fotos exigían crédito; son 10 de 11 (solo el transformador es CC0). Corregido en los docs.
+- `deploy/publish.sh` quedó ejecutable.
+
 ## 2026-12-04 (viernes, tarde): ajustes de Luis y salida al aire
 
 - **Sitio Astro en el aire a las 13:33** con el visto bueno de Luis: `deploy/publish.sh` → `releases/20261204_133346`, reemplaza a la página provisional (queda en `releases/` para volver atrás). Verificado desde rdp.alicanto: las 10 páginas 200, 404 correcto, sitemap y robots, HTTP y www redirigen; alisotec.com y stelliscorp.com sin cambios. Capturas en vivo sin errores.
@@ -10,7 +16,7 @@ Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 - **Una sola franja** «Empresas y marcas con las que trabajamos» (Coca-Cola, Siemens, Philips, Ekabel, Cabel, Maresa). Luis no quería separar clientes de marcas; el título neutro evita dar a entender que Siemens o Philips son clientes.
 - **Dirección en el sitio:** «Av. José Félix Rivas, Caracas, Miranda, zona postal 1073» (sin casa ni sector, pedido de Luis).
 - **Fotos verticales** (transformador, tablero) estiraban las tarjetas de /productos: alto fijo. Las capturas ahora recorren la página para cargar las imágenes diferidas y revisan que todas carguen.
-- **Créditos de imágenes:** Luis preguntó si quitarlos. Se mantienen: 8 de las 11 fotos son CC BY o CC BY-SA y exigen nombrar al autor. Alternativa ofrecida: cambiarlas por fotos de dominio público y luego quitar la página.
+- **Créditos de imágenes:** Luis preguntó si quitarlos. Se mantienen: 10 de las 11 fotos son CC BY o CC BY-SA (solo el transformador es CC0) y exigen nombrar al autor. Alternativa ofrecida: cambiarlas por fotos de dominio público y luego quitar la página.
 
 ## 2026-12-04 (viernes, tarde): clientes, marcas, horario y entrega
 

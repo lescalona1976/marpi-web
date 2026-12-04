@@ -1,13 +1,20 @@
 # Marpi web — estado y pendientes
 
-Actualizado el 2026-12-04.
+Actualizado el 2026-12-04 (cierre de la tarde). **Sitio en producción:** https://representacionesmarpi.com
 
 ## Dónde está cada cosa
 
 | Ruta | Qué es |
 |---|---|
 | `CLAUDE.md` | Reglas del proyecto |
-| `docs/bitacora.md` | Una entrada por sesión, lo último arriba |
+| `docs/PENDIENTES.md` | **Lo que falta. Empezar por acá** |
+| `docs/bitacora.md` | Bitácora cronológica, lo último arriba |
+| `docs/SESSION_2026-12-04.md` | Resumen de la sesión que puso el sitio en el aire |
+| `docs/CHANGELOG.md` | Versiones publicadas en producción |
+| `docs/ARCHITECTURE.md` | Plataforma, estructura y decisiones de diseño |
+| `docs/DEPLOY.md` | Publicar, volver atrás, Nginx, certificado, Git |
+| `docs/DNS.md` | Registros del dominio en Hostinger |
+| `docs/ASSETS.md` | Logo, fotos (licencias) y logos de empresas |
 | `docs/investigacion.md` | Datos de la empresa con su fuente y estado |
 | `docs/propuesta-marpi.html` | Brochure, maqueta de inicio y plan (4-dic-2026) |
 | `docs/referencias/idea-oscar-2026-12-04.jpeg` | Idea de Oscar para el inicio (imagen hecha con IA) |

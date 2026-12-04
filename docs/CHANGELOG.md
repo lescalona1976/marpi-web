@@ -1,0 +1,20 @@
+# Changelog — representacionesmarpi.com
+
+Versiones publicadas en producción (`releases/<fecha>`). Lo más reciente arriba.
+
+## 2026-12-04 13:34 — `20261204_133444`
+- Cabeceras interiores: las franjas verdes se ocultan en celular (tapaban el texto).
+
+## 2026-12-04 13:33 — `20261204_133346` · sitio Astro
+- Primer sitio completo: inicio, productos, 4 líneas principales, otros suministros, nosotros,
+  contacto, créditos de imágenes y 404.
+- Cotización por WhatsApp con mensaje prellenado; sin precios.
+- Franja «Empresas y marcas con las que trabajamos»: Coca-Cola, Siemens, Philips, Ekabel, Cabel, Maresa.
+- Horario lunes a viernes 8:00–18:00; entrega en sitio o retiro en el almacén.
+
+## 2026-12-04 12:57 — `20261204_125716_mantenimiento`
+- Página provisional con el logo nuevo (escudo redibujado + «MARPI») y favicon.
+
+## 2026-12-04 12:21 — `20261204_122103_mantenimiento`
+- Página provisional «Sitio en construcción» con WhatsApp +58 412 719 2580. Primera vez que el dominio
+  sirve algo propio (antes: «Welcome to nginx!» por HTTP y el certificado de Alisotec por HTTPS).

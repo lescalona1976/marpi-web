@@ -1,0 +1,65 @@
+# Arquitectura — marpi-web
+
+Estado al 2026-12-04. Sitio en producción en https://representacionesmarpi.com.
+
+---
+
+## 1. Plataforma
+
+| | |
+|---|---|
+| Generador | **Astro 7.4.14**, sitio estático (`build.format: 'directory'`, `trailingSlash: 'never'`) |
+| Estilos | **Tailwind 4.3.5** por `@tailwindcss/vite`; tokens en `src/styles/global.css` (`@theme`) |
+| Imágenes | `astro:assets` + sharp 0.35: WebP con `srcset`, `loading="lazy"` salvo la portada |
+| Sitemap | `@astrojs/sitemap` → `sitemap-index.xml` |
+| Node | el del sistema, v22.23.4 (Astro 7 pide ≥ 22.23.4) |
+| Puerto local | **4324** (`npm run dev` / `npm run preview`) |
+| JavaScript en el navegador | **ninguno**. El menú del celular es `<details>`; WhatsApp son enlaces `wa.me` |
+
+Mismo patrón que alisotec-web y stelliscorp-web (que migran a Astro 7 en enero de 2027).
+
+## 2. Estructura
+
+```
+src/
+  data/site.ts            ← ÚNICA fuente de datos: empresa, horario, líneas, clientes/marcas, enlaces
+  data/photo-credits.json ← autor y licencia de cada foto (alimenta /creditos)
+  layouts/Base.astro      ← <head>, JSON-LD, cabecera, pie, botón flotante de WhatsApp
+  components/             ← Header, Footer, PageHero, QuoteBand, LogoStrip, WhatsAppFloat, Icon
+  pages/                  ← index, productos/{index,[slug],otros-suministros}, nosotros, contacto, creditos, 404
+  assets/brand/           ← logo en SVG (se importa como componente)
+  assets/photos/          ← fotos originales (Astro las optimiza al construir)
+  lib/schemas.ts          ← JSON-LD LocalBusiness (dirección, teléfonos, RIF, horario)
+public/                   ← favicon, robots.txt, fonts/ (Poppins, Inter), logos/ (marcas)
+maintenance/              ← página provisional «Sitio en construcción» (HTML suelto, para volver a usarla)
+assets-source/logo/       ← logo final (SVG/PNG/favicon) + herramientas para regenerarlo
+deploy/                   ← publicación, vuelta atrás, Nginx y certificado (ver DEPLOY.md)
+```
+
+Las 4 páginas de línea salen de `MAIN_LINES` en `site.ts` con `getStaticPaths`: para agregar o
+cambiar una línea se toca solo ese archivo.
+
+## 3. Decisiones de diseño
+
+- **Colores del logo:** verde `#7AC143` (fondos y acentos; **nunca texto sobre blanco**, 2,2:1),
+  `verde-texto` `#3D6E1C` para texto verde (6,1:1), carbón `#3A3A3A`. Texto carbón sobre verde: 5,2:1.
+- **Tipografía:** Poppins 600/700/800 (titulares, la misma del logo) + Inter variable (texto).
+  Alojadas en `public/fonts/`, nunca por CDN. SIL OFL.
+- **Portada:** fondo carbón, franjas verdes en diagonal y foto recortada en diagonal: la idea de
+  Oscar (`docs/referencias/idea-oscar-2026-12-04.jpeg`). En celular las franjas de las cabeceras
+  interiores se ocultan porque tapaban el texto.
+- **Sin precios** (decisión de Luis): todo lleva «Cotizar por WhatsApp» con un mensaje ya escrito
+  por línea (producto, cantidad, lugar de entrega). Razón: los conductores siguen al cobre.
+- **Estilos base dentro de `@layer base`/`components`:** fuera de capa le ganaban a las utilidades de
+  Tailwind (pasó: títulos del pie invisibles).
+- **Fotos verticales** en tarjetas horizontales: contenedor con alto fijo + `object-cover`, si no
+  estiran la tarjeta.
+- **Logos de marcas** en gris parejo (`grayscale`), con su color al pasar el cursor; los que no tienen
+  logo público (Cabel, Maresa) van en texto con el mismo peso.
+
+## 4. Lo que todavía no tiene
+
+- **Formulario de cotización:** irá como POST a `/api/contact` del propio dominio → contact-api
+  (`/home/lescalona/contact-api`, producción, compartido con Alisotec y Stellis). Requiere aprobación
+  de Luis y un script con sudo. Ver `PENDIENTES.md`.
+- Imagen para compartir en redes (`og:image`).
