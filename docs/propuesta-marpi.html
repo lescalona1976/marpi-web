@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta web Marpi</title>
+<meta name="description" content="Brochure, maqueta y plan de implementación del sitio representacionesmarpi.com">
+<style>
+  :root {
+    --tinta: #16202c; --suave: #566273; --linea: #dfe4ea; --fondo: #f4f6f8; --papel: #ffffff;
+    --marino: #12263a; --marino-2: #1c3a57; --cobre: #b8692f; --cobre-claro: #f6e9df;
+    --verde: #1f7a4d; --ambar-claro: #fff4dc; --ambar: #8a5a00;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta);
+         font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 16px 56px; }
+  h1, h2, h3 { line-height: 1.25; margin: 0 0 10px; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.45rem; margin-top: 8px; }
+  h3 { font-size: 1.05rem; }
+  p { margin: 0 0 10px; }
+  .sub { color: var(--suave); }
+  .etiqueta { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .08em;
+              text-transform: uppercase; color: var(--cobre); margin-bottom: 6px; }
+  .bloque { background: var(--papel); border: 1px solid var(--linea); border-radius: 14px;
+            padding: 24px; margin: 18px 0; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .tarjeta { border: 1px solid var(--linea); border-radius: 12px; padding: 16px; background: var(--papel); }
+  .tarjeta h3 { color: var(--marino); }
+  .pendiente { background: var(--ambar-claro); color: var(--ambar); border-radius: 6px; padding: 0 6px;
+               font-size: .92em; }
+  ul, ol { margin: 6px 0 10px; padding-left: 1.2em; }
+  li { margin: 4px 0; }
+  .tabla { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 520px; }
+  th, td { text-align: left; padding: 9px 8px; border-top: 1px solid var(--linea); vertical-align: top; }
+  th { color: var(--suave); font-weight: 600; }
+  .portada { background: linear-gradient(135deg, var(--marino), var(--marino-2)); color: #fff;
+             border-radius: 16px; padding: 34px 26px; }
+  .portada .sub { color: #c9d4df; }
+  .portada .etiqueta { color: #f0b48a; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 4px 12px; font-size: .9rem; }
+  .nota { background: var(--cobre-claro); border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+
+  /* --- Maqueta: ventana de navegador con la página de inicio --- */
+  .navegador { border: 1px solid #c8d0d9; border-radius: 12px; overflow: hidden; background: #fff;
+               box-shadow: 0 10px 30px rgba(18, 38, 58, .12); }
+  .barra { background: #e9edf1; padding: 8px 12px; display: flex; gap: 6px; align-items: center; }
+  .barra i { width: 10px; height: 10px; border-radius: 50%; background: #c3cbd3; display: inline-block; }
+  .barra span { margin-left: 10px; font-size: .8rem; color: var(--suave); background: #fff; border-radius: 6px;
+                padding: 2px 10px; flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .m-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px;
+           border-bottom: 1px solid var(--linea); flex-wrap: wrap; }
+  .m-logo { font-weight: 800; color: var(--marino); letter-spacing: .02em; }
+  .m-logo b { color: var(--cobre); }
+  .m-menu { display: flex; gap: 14px; font-size: .88rem; color: var(--suave); flex-wrap: wrap; }
+  .btn { display: inline-block; border-radius: 8px; padding: 8px 14px; font-weight: 600; font-size: .9rem;
+         text-decoration: none; }
+  .btn-cobre { background: var(--cobre); color: #fff; }
+  .btn-borde { border: 1px solid rgba(255,255,255,.6); color: #fff; }
+  .btn-wa { background: var(--verde); color: #fff; }
+  .m-hero { background: linear-gradient(120deg, rgba(18,38,58,.96), rgba(28,58,87,.88)),
+            repeating-linear-gradient(45deg, #24435f 0 12px, #1d3954 12px 24px);
+            color: #fff; padding: 38px 22px; }
+  .m-hero h3 { font-size: 1.6rem; max-width: 620px; margin-bottom: 10px; }
+  .m-hero p { color: #d3dde7; max-width: 560px; }
+  .m-hero .acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .m-sec { padding: 26px 22px; border-top: 1px solid var(--linea); }
+  .m-sec h4 { margin: 0 0 4px; font-size: 1.15rem; color: var(--marino); }
+  .m-sec .sub { font-size: .92rem; margin-bottom: 14px; }
+  .m-linea { border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; }
+  .m-foto { height: 86px; display: grid; place-items: center; font-size: .78rem; color: #fff;
+            background: linear-gradient(135deg, #2b4a66, #16293d); text-align: center; padding: 6px; }
+  .m-linea div.t { padding: 10px 12px; font-size: .88rem; }
+  .m-linea strong { display: block; color: var(--marino); }
+  .m-pasos { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .m-paso { border-left: 3px solid var(--cobre); padding: 4px 10px; font-size: .88rem; }
+  .m-paso b { color: var(--cobre); display: block; font-size: 1.1rem; }
+  .m-form { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .m-campo { border: 1px solid #c8d0d9; border-radius: 8px; padding: 8px 10px; font-size: .85rem; color: var(--suave); }
+  .m-pie { background: var(--marino); color: #c9d4df; padding: 18px 22px; font-size: .85rem;
+           display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .m-wa-flotante { position: relative; }
+  .m-wa-flotante::after { content: "WhatsApp"; position: absolute; right: 14px; bottom: 14px; background: var(--verde);
+                          color: #fff; border-radius: 999px; padding: 8px 14px; font-size: .8rem; font-weight: 700;
+                          box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+  footer.doc { color: var(--suave); font-size: .85rem; text-align: center; margin-top: 30px; }
+  @media print { body { background: #fff; } .bloque, .navegador { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+
+<!-- ===================== 1. BROCHURE ===================== -->
+<section class="portada">
+  <span class="etiqueta">Propuesta · diciembre 2026</span>
+  <h1>Representaciones Marpi<br>en internet</h1>
+  <p class="sub">Brochure, maqueta y plan para el primer sitio web de Representaciones Marpi,
+  en <strong>representacionesmarpi.com</strong>. Preparado por ALISOTEC para Oscar Martínez.</p>
+  <div class="chips">
+    <span class="chip">Cables y conductores</span><span class="chip">Transformadores</span>
+    <span class="chip">Tableros y breakers</span><span class="chip">Materiales de construcción</span><span class="chip">Repuestos de A/A</span>
+  </div>
+</section>
+
+<section class="bloque">
+  <span class="etiqueta">1 · Brochure</span>
+  <h2>Qué es Marpi, en una frase</h2>
+  <p><strong>Ferretería eléctrica industrial:</strong> suministro de cables y conductores, transformadores,
+  tableros y protecciones, materiales de construcción y repuestos de aire acondicionado para empresas, obras e
+  industria mediana en Venezuela. <strong>No es venta al detal:</strong> se cotiza por proyecto o por volumen.</p>
+  <p>Ha suministrado a empresas como <strong>Coca-Cola</strong> y <strong>Cabel</strong> (Interamericana de Cables
+  Venezuela), entre otras <span class="pendiente">lista y permiso de Oscar</span>.</p>
+  <p class="sub">Hoy Marpi no aparece en buscadores, directorios ni redes: el sitio será su primera carta de
+  presentación. Todo dato concreto (años, clientes, marcas, zonas) lo confirma Oscar; donde falta se marca así:
+  <span class="pendiente">dato de Oscar</span>.</p>
+
+  <h3 style="margin-top:18px">Líneas de negocio</h3>
+  <div class="grid">
+    <div class="tarjeta"><h3>Cables y conductores eléctricos <span class="sub" style="font-weight:400;font-size:.8rem">· línea principal</span></h3>
+      <p class="sub">Cables de cobre y aluminio para baja y media tensión, cables de control y acometidas.</p>
+      <p><span class="pendiente">calibres, normas y marcas que maneja</span></p></div>
+    <div class="tarjeta"><h3>Transformadores</h3>
+      <p class="sub">Transformadores de distribución para comercio e industria.</p>
+      <p><span class="pendiente">tipos, potencias y marcas</span></p></div>
+    <div class="tarjeta"><h3>Tableros y protecciones</h3>
+      <p class="sub">Tableros y cajas de breakers, breakers e interruptores, protecciones eléctricas.</p>
+      <p><span class="pendiente">marcas y rangos</span></p></div>
+    <div class="tarjeta"><h3>Materiales de construcción</h3>
+      <p class="sub">Suministro complementario para obra y mantenimiento de instalaciones.</p>
+      <p><span class="pendiente">rubros principales</span></p></div>
+    <div class="tarjeta"><h3>Repuestos de aire acondicionado</h3>
+      <p class="sub">Repuestos e insumos para equipos de climatización. Venta, no servicio técnico.</p>
+      <p><span class="pendiente">qué repuestos y marcas</span></p></div>
+  </div>
+
+  <h3 style="margin-top:18px">Mensaje del sitio</h3>
+  <ul>
+    <li><strong>Una sola acción, repetida:</strong> «Solicitar cotización», en la cabecera, el inicio, cada línea y el cierre.</li>
+    <li><strong>WhatsApp siempre a mano:</strong> es como compra el cliente venezolano. Botón flotante y en cada línea.</li>
+    <li><strong>Para compradores profesionales:</strong> el sitio le habla a jefes de compra, ingenieros y contratistas, no al público de mostrador. Se cotiza por proyecto o por volumen.</li>
+    <li><strong>Textos sobrios y concretos,</strong> sin exageraciones: qué vende, para quién, dónde y en cuánto tiempo responde.</li>
+    <li><strong>Fotos reales</strong> del almacén, la mercancía y los trabajos de Marpi, mejor que fotos de banco.</li>
+  </ul>
+
+  <h3 style="margin-top:18px">Qué tomamos de las referencias</h3>
+  <div class="tabla"><table>
+    <tr><th>Referencia</th><th>Tomamos</th><th>Evitamos</th></tr>
+    <tr><td>anzuinvestment.com</td><td>Categorías de producto con una línea técnica cada una, proceso numerado 01–04, franja de marcas con aviso.</td><td>Cotizar solo por correo (mailto), sin formulario ni WhatsApp.</td></tr>
+    <tr><td>alicantogroup.com</td><td>Dos llamadas claras (cotizar y hablar con un especialista) y tarjetas de servicio con viñetas concretas.</td><td>Mucho texto en el inicio y sectores sin contenido.</td></tr>
+    <tr><td>alisotec.com / stelliscorp.com</td><td>La misma plataforma: Astro, sitio estático, formulario propio y alto rendimiento.</td><td>—</td></tr>
+    <tr><td>Siemens (tableros)</td><td>Ordenar productos por familia y uso.</td><td>La profundidad de catálogo de un fabricante: Marpi distribuye.</td></tr>
+  </table></div>
+</section>
+
+<!-- ===================== 2. MAQUETA ===================== -->
+<section class="bloque">
+  <span class="etiqueta">2 · Maqueta</span>
+  <h2>Página de inicio (borrador)</h2>
+  <p class="sub">Estructura y tono, no diseño final. Colores propuestos: azul marino industrial con acento cobre
+  (el color del conductor). Se ajusta al logo de Marpi.</p>
+
+  <div class="navegador">
+    <div class="barra"><i></i><i></i><i></i><span>https://representacionesmarpi.com</span></div>
+
+    <div class="m-cab">
+      <div class="m-logo">MAR<b>PI</b> <span class="sub" style="font-weight:400;font-size:.8rem">Representaciones</span></div>
+      <nav class="m-menu"><span>Productos</span><span>Cómo trabajamos</span><span>Nosotros</span><span>Contacto</span></nav>
+      <a class="btn btn-cobre">Solicitar cotización</a>
+    </div>
+
+    <div class="m-hero m-wa-flotante">
+      <h3>Suministro eléctrico industrial para su empresa, obra o planta</h3>
+      <p>Cables y conductores, transformadores, tableros y protecciones, con cotización por proyecto o por volumen
+      y atención directa en Venezuela.</p>
+      <div class="acciones"><a class="btn btn-cobre">Solicitar cotización</a><a class="btn btn-borde">Ver productos</a></div>
+    </div>
+
+    <div class="m-sec">
+      <h4>Productos</h4>
+      <p class="sub">El foco en lo eléctrico; construcción y repuestos de aire acondicionado como complemento.</p>
+      <div class="grid">
+        <div class="m-linea"><div class="m-foto">foto real: carretes de cable</div><div class="t"><strong>Cables y conductores</strong>Baja y media tensión, cobre y aluminio.</div></div>
+        <div class="m-linea"><div class="m-foto">foto real: transformador</div><div class="t"><strong>Transformadores</strong>Distribución para comercio e industria.</div></div>
+        <div class="m-linea"><div class="m-foto">foto real: tablero de breakers</div><div class="t"><strong>Tableros y protecciones</strong>Cajas de breakers, breakers e interruptores.</div></div>
+        <div class="m-linea"><div class="m-foto">foto real: almacén / repuestos</div><div class="t"><strong>Construcción y repuestos de A/A</strong>Materiales para obra y repuestos para equipos de aire acondicionado.</div></div>
+      </div>
+    </div>
+
+    <div class="m-sec">
+      <h4>Cómo trabajamos</h4>
+      <div class="m-pasos">
+        <div class="m-paso"><b>01</b>Nos envía su requerimiento por el formulario o WhatsApp.</div>
+        <div class="m-paso"><b>02</b>Revisamos especificaciones y disponibilidad.</div>
+        <div class="m-paso"><b>03</b>Le enviamos la cotización.</div>
+        <div class="m-paso"><b>04</b>Despacho o entrega en sitio.</div>
+      </div>
+    </div>
+
+    <div class="m-sec">
+      <h4>Han confiado en nosotros</h4>
+      <p class="sub">Nombres o logos solo con permiso de cada cliente.</p>
+      <div class="m-pasos">
+        <div class="m-paso"><b>Coca-Cola</b><span class="pendiente">permiso</span></div>
+        <div class="m-paso"><b>Cabel</b><span class="pendiente">permiso</span></div>
+        <div class="m-paso"><b>[cliente]</b></div>
+        <div class="m-paso"><b>[cliente]</b></div>
+      </div>
+    </div>
+
+    <div class="m-sec">
+      <h4>Datos concretos</h4>
+      <div class="m-pasos">
+        <div class="m-paso"><b>[años]</b>en el mercado</div>
+        <div class="m-paso"><b>[zonas]</b>donde entregamos</div>
+        <div class="m-paso"><b>[horas]</b>para responder una cotización</div>
+        <div class="m-paso"><b>[marcas]</b>que manejamos</div>
+      </div>
+    </div>
+
+    <div class="m-sec">
+      <h4>Solicite su cotización</h4>
+      <div class="m-form">
+        <span class="m-campo">Nombre y empresa</span><span class="m-campo">Teléfono / WhatsApp</span>
+        <span class="m-campo">Correo</span><span class="m-campo">Línea de interés ▾</span>
+        <span class="m-campo" style="grid-column:1/-1">Qué necesita (producto, cantidad, lugar de entrega)</span>
+      </div>
+      <p style="margin-top:12px"><a class="btn btn-cobre">Enviar solicitud</a> &nbsp; <a class="btn btn-wa">Escribir por WhatsApp</a></p>
+    </div>
+
+    <div class="m-pie"><span>Representaciones Marpi, C.A. · RIF <span class="pendiente">J-…</span></span><span><span class="pendiente">ciudad, teléfono, correo</span></span></div>
+  </div>
+</section>
+
+<!-- ===================== 3. PLAN ===================== -->
+<section class="bloque">
+  <span class="etiqueta">3 · Plan</span>
+  <h2>Cómo lo implementamos</h2>
+
+  <h3>Mapa del sitio, primera versión</h3>
+  <ul>
+    <li><strong>Inicio:</strong> como la maqueta.</li>
+    <li><strong>Productos:</strong> una página por línea (cables y conductores, transformadores, tableros y protecciones, construcción y repuestos de A/A), con categorías, fotos y botón de cotización.</li>
+    <li><strong>Nosotros:</strong> historia breve, clientes, zonas de atención y datos legales.</li>
+    <li><strong>Contacto / Cotización:</strong> formulario, WhatsApp, teléfono, dirección y mapa.</li>
+    <li><strong>Privacidad:</strong> aviso del uso de los datos del formulario.</li>
+  </ul>
+  <p class="sub">En español. El inglés se puede agregar después con la misma estructura que Alisotec y Stellis.</p>
+
+  <h3 style="margin-top:16px">Plataforma (la misma de Alisotec y Stellis)</h3>
+  <ul>
+    <li><strong>Astro + Tailwind, sitio estático</strong> en el droplet stelliscorp, con publicación por versiones (<code>releases/</code> + <code>current</code>) y vuelta atrás en un comando.</li>
+    <li><strong>Formulario por contact-api</strong> (el servicio que ya atiende los dos sitios), con reCAPTCHA y aviso por correo.</li>
+    <li><strong>HTTPS</strong> con Let's Encrypt y Nginx. Los cambios en Nginx y certificados los aplica Luis con un script revisado.</li>
+    <li>Se arranca en la versión estable vigente de Astro, para no tener que migrarlo luego.</li>
+  </ul>
+
+  <h3 style="margin-top:16px">Fases</h3>
+  <div class="tabla"><table>
+    <tr><th>Fase</th><th>Qué se hace</th><th>Quién</th></tr>
+    <tr><td>0 · Insumos</td><td>Logo, RIF y razón social, dirección, teléfonos y WhatsApp, correo de contacto, marcas que representa (y si puede mostrarlas), fotos reales, lista de productos por línea, años y zonas.</td><td>Oscar, con Luis</td></tr>
+    <tr><td>1 · Dominio</td><td>DNS en Hostinger: el sitio apunta al droplet. El correo sigue siendo el Gmail de Marpi (sin costo); el formulario llega ahí.</td><td>Luis y Claude</td></tr>
+    <tr><td>2 · Diseño</td><td>Maqueta final con el logo y las fotos. Aprobación de Oscar.</td><td>Claude, aprueba Oscar</td></tr>
+    <tr><td>3 · Construcción</td><td>Proyecto Astro, páginas, formulario y textos. Capturas en navegador real antes de mostrar.</td><td>Claude</td></tr>
+    <tr><td>4 · Publicación</td><td>Nginx, certificado y formulario en producción. Prueba real de envío. Rendimiento y accesibilidad medidos.</td><td>Luis (sudo) y Claude</td></tr>
+    <tr><td>5 · Visibilidad</td><td>Google Search Console, perfil de Google Business, enlaces desde WhatsApp Business y redes.</td><td>Luis y Oscar</td></tr>
+  </table></div>
+
+  <h3 style="margin-top:16px">Datos legales y fiscales para el sitio</h3>
+  <p class="sub">No están publicados en ninguna fuente pública (directorios venezolanos, Registro Nacional de
+  Contratistas, publicaciones judiciales y mercantiles). La consulta del SENIAT exige el número de RIF, no busca por nombre.
+  Los aporta Oscar, idealmente con una foto del RIF vigente para copiarlos tal cual.</p>
+  <div class="tabla"><table>
+    <tr><th>Dato</th><th>Dónde va</th><th>Ejemplo de formato</th></tr>
+    <tr><td><strong>Razón social exacta</strong>, como en el registro mercantil</td><td>Pie de página, Nosotros, Privacidad</td><td>Representaciones Marpi, C.A. <span class="pendiente">confirmar</span></td></tr>
+    <tr><td><strong>RIF</strong></td><td>Pie de página y Contacto</td><td>J-12345678-9</td></tr>
+    <tr><td><strong>Dirección fiscal</strong> (y de almacén o tienda, si es distinta)</td><td>Contacto, pie de página y mapa</td><td>Calle, edificio, zona, ciudad, estado</td></tr>
+    <tr><td><strong>Teléfonos</strong> fijo y WhatsApp</td><td>Cabecera, Contacto, botón flotante</td><td>+58 212 …, +58 414 …</td></tr>
+    <tr><td><strong>Correo</strong> de ventas o cotizaciones</td><td>Contacto y destino del formulario</td><td>El Gmail actual de Marpi <span class="pendiente">confirmar dirección exacta</span></td></tr>
+    <tr><td><strong>Horario</strong> de atención</td><td>Contacto</td><td>Lunes a viernes, 8:00 a 17:00</td></tr>
+    <tr><td>Registro mercantil y RNC <em>(opcionales)</em></td><td>Nosotros, solo si Oscar quiere mostrarlos</td><td>Útil si vende a empresas del Estado</td></tr>
+    <tr><td>Responsable de los datos del formulario</td><td>Página de Privacidad</td><td>La razón social y un correo de contacto</td></tr>
+  </table></div>
+
+  <div class="nota"><strong>Primer paso sugerido:</strong> que Oscar nos mande los insumos de la fase 0.
+  Mientras tanto se puede preparar el proyecto Astro con estos textos y fotos provisionales, y apuntar el dominio.</div>
+
+  <h3 style="margin-top:16px">Por decidir</h3>
+  <ul>
+    <li>Logo: Marpi ya tiene uno, pero de baja resolución. Se redibuja en vectorial (SVG) a partir del original.</li>
+    <li>¿Qué marcas representa y si puede mostrarlas?</li>
+    <li>Permiso de cada cliente para mostrar su nombre o logo (Coca-Cola, Cabel y otros).</li>
+  </ul>
+</section>
+
+<footer class="doc">Propuesta preparada el 4 de diciembre de 2026 · ALISOTEC · Borrador para revisión</footer>
+</main>
+</body>
+</html>

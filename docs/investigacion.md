@@ -1,0 +1,55 @@
+# Investigación: Representaciones Marpi
+
+Recopilado el 2026-12-04. **Todo lo de la presentación es de 2020: confirmar con Oscar que siga vigente.**
+
+## Fuentes
+
+1. **Luis** (conversación del 2026-12-04).
+2. **Presentación «Marpi 2020»** (PDF y PPTX que subió Luis; originales en `assets-source/original/`, fuera del repo).
+3. **Búsqueda pública:** buscadores, directorios venezolanos, Registro Nacional de Contratistas, publicaciones judiciales y mercantiles y redes, con varias formas del nombre. **Sin resultados:** Marpi no tiene presencia en internet. La consulta del SENIAT exige el número de RIF; no busca por nombre.
+
+## Datos de la empresa
+
+| Dato | Valor | Fuente | Estado |
+|---|---|---|---|
+| Razón social | Representaciones Marpi 2020, C.A. | Presentación | Confirmar |
+| RIF | J-40875161-5 (la presentación lo escribe todo junto: «J-408751615») | Presentación | Confirmar con el RIF vigente |
+| Dirección | Av. José Félix Rivas, casa n.º 49, sector José Félix Rivas, Caracas – Miranda, zona postal 1073 | Presentación | Confirmar (y si hay almacén aparte) |
+| Teléfonos | 0412-719.25.80 y 0414-719.25.80 | Presentación | Confirmar cuál es WhatsApp |
+| Correo | representacionesmarpi@gmail.com | Presentación y Luis | Sin «n». Será el destino del formulario |
+| Dueño | Oscar Martínez | Luis | — |
+| Lema | «Excelencia en servicios» | Presentación | Opcional |
+| Dominio | representacionesmarpi.com, registrado el 2026-12-04 en Hostinger, vence el 2027-12-04 | RDAP | DNS estacionado (ver `README.md`) |
+
+## A qué se dedica
+
+**Según Luis (2026-12-04):** ferretería **eléctrica industrial**, para empresas, obras e industria mediana, **no venta al detal**. El foco está en cables y conductores eléctricos, transformadores y tableros o cajas de breakers. También vende materiales de construcción y **repuestos de aire acondicionado; no da mantenimiento**.
+
+**Según la presentación (2020):** «suministro de bienes y servicios a la Industria Nacional»:
+- Cables de control, fuerza e instrumentación; de voz y datos; con armadura. Conductores y alambres.
+- Conectores para cables, accesorios eléctricos diversos, luminarias.
+- Transformadores, motores, rodamientos, sensores (nivel, temperatura, presión).
+- Tubería neumática y válvulas.
+- Seguridad industrial y salud laboral, precintos de seguridad.
+- Ferretería en general, artículos de limpieza, oficina y papelería.
+
+**Para el sitio:** el foco lo pone lo que dijo Luis. Las líneas secundarias de 2020 (limpieza, oficina, papelería) se incluyen solo si Oscar las sigue vendiendo.
+
+## Clientes
+
+- **Según Luis:** Coca-Cola, Cabel (Interamericana de Cables Venezuela, fabricante de cables de Valencia, del grupo Centelsa) y otros. «ecabel» era Cabel.
+- **La lámina «Clientes» de la presentación no se usa:** lista editoriales y distribuidoras de libros médicos, con RIF y nombres de personas, que no encajan con el giro. Parece copiada de otra presentación. **No copiar esos datos** a ningún lado.
+- Nombres o logos de clientes en el sitio: **solo con permiso de cada uno**.
+
+## Logo
+
+- Original: `assets-source/logo/logo-marpi-2020-original.png` (354 × 144 px, sacado del PPTX). Es un escudo con una «M» en gris carbón y verde, más el texto «REPRESENTACIONES / Marpi 2020 C.A».
+- Colores medidos en el PNG: **verde #7AC143** aprox., **gris carbón #3A3A3A a #404040**, texto negro.
+- Pendiente: redibujarlo en **SVG** y mostrárselo a Luis antes de usarlo. La paleta del sitio sale del logo (reemplaza al azul con cobre de la propuesta).
+
+## Referencias de diseño
+
+- **anzuinvestment.com:** categorías con una línea técnica, proceso 01–04, franja de marcas con aviso. No copiar el mailto como único canal.
+- **alicantogroup.com** (alicantoconsulting.com redirige ahí): dos llamadas a la acción y WhatsApp.
+- **alisotec.com / stelliscorp.com:** la misma plataforma.
+- Siemens (tableros): no se pudo leer automáticamente (HTTP 405).

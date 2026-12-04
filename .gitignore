@@ -1,0 +1,16 @@
+# Dependencias y construcción
+node_modules/
+dist/
+.astro/
+# Publicación por versiones (como alisotec-web y stelliscorp-web)
+releases/
+current
+backups/
+# Secretos
+.env
+.env.*
+!.env.example
+# Originales de Oscar: la presentación de 2020 trae datos de terceros (RIF y nombres de clientes)
+assets-source/original/
+# Sistema
+.DS_Store
