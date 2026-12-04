@@ -31,7 +31,7 @@ Actualizado el 2026-12-04.
 0. ~~Página provisional con server block y certificado~~ **Hecho el 4-dic.**
 1. Luis revisa la propuesta. Oscar mandó su idea (`docs/referencias/`): definir catálogo con precios o «Cotizar».
 2. Confirmar con Oscar lo que falta de `docs/investigacion.md` (horario, si hay almacén aparte, líneas actuales, clientes y permisos, marcas).
-3. ~~Redibujar el logo en SVG~~ **Hecho el 4-dic.** Publicar la página provisional con el logo nuevo (espera visto bueno) y mostrárselo a Oscar.
+3. ~~Redibujar el logo en SVG y publicarlo en la página provisional~~ **Hecho el 4-dic.** Falta mostrárselo a Oscar.
 4. ~~Repositorio~~ **Hecho el 4-dic:** `lescalona1976/marpi-web` con deploy key y primer push.
 5. Proyecto Astro (patrón de alisotec-web, puerto 4324), páginas, formulario y capturas.
 6. Publicación del sitio Astro: `deploy/publish.sh` sobre el mismo `current`; alta de Marpi en contact-api (producción, por script de Luis), `include snippets/contact-api.conf` en `marpi-prod` y prueba real del formulario. Nginx y certificado ya están.
