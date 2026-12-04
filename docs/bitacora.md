@@ -2,6 +2,13 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-04 (viernes, tarde): traspaso a la sesión propia
+
+- Luis decidió cerrar el trabajo de Marpi en la sesión de `/home/lescalona` y seguir en una sesión de Claude abierta en este proyecto.
+- `CLAUDE.md` deja como **primera tarea la página de mantenimiento («Próximamente»)**, con su server block y su certificado por script que corre Luis. También anota las decisiones pendientes: logo oficial, precios o «Cotizar», alcance de líneas y confirmación de datos.
+- `PROMPT-ARRANQUE.md` actualizado para empezar por esa tarea.
+- Riesgo señalado a Luis: hasta publicar la página, el dominio muestra Nginx o Alisotec. Si la sesión nueva tarda más de un día, conviene volver a poner temporalmente el A de Hostinger (2.57.91.91).
+
 ## 2026-12-04 (viernes, tarde): repositorio, DNS e idea de Oscar
 
 - **Repositorio:** Luis creó `lescalona1976/marpi-web` con la deploy key. Primer push hecho (`c913ae6`).
