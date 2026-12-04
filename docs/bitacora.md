@@ -6,6 +6,7 @@ Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
 - **Logo aprobado** por Luis (dice que a Oscar le va a gustar).
 - **Precios: no se muestran.** Todo se pide por cotización. Razón de Luis: los conductores eléctricos dependen del precio del cobre, un commodity que cambia todo el tiempo.
+- **Líneas de productos** (aprobado por Luis): principales cables y conductores, transformadores, tableros y protecciones, iluminación; complementarias en «Otros suministros» materiales de construcción, repuestos de A/A, seguridad industrial, herramientas; fuera papelería y oficina.
 - Creado `deploy/rollback-release.sh` (copia del de alisotec-web), que faltaba.
 
 ## 2026-12-04 (viernes, tarde): logo decidido y archivos finales

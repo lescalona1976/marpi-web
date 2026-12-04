@@ -30,7 +30,7 @@ Actualizado el 2026-12-04.
 ## Pendientes, en orden
 
 0. ~~Página provisional con server block y certificado~~ **Hecho el 4-dic.**
-1. ~~Precios o «Cotizar»~~ **Decidido el 4-dic: «Cotizar», sin precios.** Falta definir qué líneas o categorías van.
+1. ~~Precios o «Cotizar»~~ **Decidido el 4-dic: «Cotizar», sin precios.** Líneas también decididas (ver `CLAUDE.md`).
 2. Confirmar con Oscar lo que falta de `docs/investigacion.md` (horario, si hay almacén aparte, líneas actuales, clientes y permisos, marcas).
 3. ~~Logo~~ **Hecho y aprobado el 4-dic.**
 4. ~~Repositorio~~ **Hecho el 4-dic:** `lescalona1976/marpi-web` con deploy key y primer push.
