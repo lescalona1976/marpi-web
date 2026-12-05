@@ -17,3 +17,6 @@ assets-source/original/
 # Herramientas del logo
 assets-source/logo/tools/node_modules/
 assets-source/logo/tools/package-lock.json
+
+# Documentos de clientes (órdenes de compra, etc.): datos de terceros, nunca al repo
+docs/*.pdf

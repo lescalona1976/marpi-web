@@ -2,6 +2,13 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-05 (sábado, 13:50): logo de C&V Inversiones Múltiples
+
+- Luis subió `docs/OC-605-WV Construcciones- Compras Faltantes.pdf` y pidió el logo de «CIB» para la franja de empresas. **Antes de nada:** `docs/*.pdf` al `.gitignore` (trae precios, RIF, direcciones, teléfonos, cédula y firma de terceros).
+- El PDF es una **nota de entrega de C&V Inversiones Múltiples 12-34, C.A. a WV Construcciones IX, C.A.**; el único logo es el de C&V («CIB» = C&V por voz). Se extrajo la imagen embebida (231 × 187, con su máscara de transparencia) sin el sello ni la firma → `public/logos/cv-inversiones-multiples.png`.
+- Agregado a `PARTNERS` (`square: true`: logo casi cuadrado, más alto en la franja; la franja pasa a 7 columnas). Build + capturas sin errores. **Sin publicar:** se le preguntó a Luis si es C&V (y no WV Construcciones) y si publica. Revisión: https://claude.ai/artifact/6ntCer6AUQrNpfZ27oHXMp
+- El scratchpad se había limpiado y se perdieron los scripts de captura: ahora viven en el repo, `tools/screenshots.mjs` y `tools/snap.mjs`.
+
 ## 2026-12-04 (viernes, ~13:45): cierre de la sesión
 
 - Documentación al estilo de alisotec-web y stelliscorp-web: `PENDIENTES.md`, `ARCHITECTURE.md`, `DEPLOY.md`, `DNS.md`, `ASSETS.md`, `CHANGELOG.md` y `SESSION_2026-12-04.md`. `CLAUDE.md` apunta a `PENDIENTES.md` como primera lectura.

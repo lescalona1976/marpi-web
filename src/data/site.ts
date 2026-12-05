@@ -53,7 +53,8 @@ export const SITE = {
  * Logos: Siemens, Philips y Coca-Cola de Wikimedia Commons; Ekabel de ekabel.net.
  * Cabel y Maresa no tienen sitio ni logo público: van en texto.
  */
-export interface Mark { name: string; logo?: string; note?: string }
+/** `square`: logo casi cuadrado con texto debajo; necesita más alto para leerse. */
+export interface Mark { name: string; logo?: string; note?: string; square?: boolean }
 /** Una sola franja, sin separar clientes de marcas o proveedores (Luis, 2026-12-04). */
 export const PARTNERS: Mark[] = [
   { name: 'Coca-Cola', logo: '/logos/coca-cola.svg' },
@@ -62,6 +63,8 @@ export const PARTNERS: Mark[] = [
   { name: 'Ekabel', logo: '/logos/ekabel.svg' },
   { name: 'Cabel', note: 'Interamericana de Cables Venezuela' },
   { name: 'Maresa' },
+  // Luis, 2026-12-05. Logo sacado de una nota de entrega de C&V (docs/*.pdf, fuera del repo).
+  { name: 'C&V Inversiones Múltiples 12-34', logo: '/logos/cv-inversiones-multiples.png', square: true },
 ];
 
 export const waLink = (text: string = SITE.whatsapp.greeting) =>
