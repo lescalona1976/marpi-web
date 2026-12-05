@@ -1,0 +1,172 @@
+---
+/**
+ * Formulario de cotización.
+ *
+ * Postea a `/api/contact` del mismo dominio con `site: 'marpi'`. Nginx lo pasa a
+ * contact-api (127.0.0.1:4330), el servicio compartido con stelliscorp.com y
+ * alisotec.com: honeypot, reCAPTCHA v3, validación, rate limit y envío por SMTP
+ * viven allá. Ver /home/lescalona/contact-api/README.md.
+ *
+ * El correo llega a representacionesmarpi@gmail.com con «Responder a» = el cliente.
+ *
+ * La clave de sitio de reCAPTCHA es pública por diseño: viaja en el HTML. Es la
+ * de Stellis (…QksCjo), con los dominios de Marpi agregados en la consola de
+ * Google. contact-api exige que el token venga de un host de Marpi, así que
+ * compartir la clave no mezcla los sitios.
+ */
+import { SITE, MAIN_LINES } from '../data/site';
+
+const SITE_KEY = '6Le-Jg0uAAAAAAYUfNNc6nxlHDHrblo9WIQksCjo';
+const API_ENDPOINT = '/api/contact';
+
+// Valores que contact-api acepta para Marpi (src/config.js → SITES.marpi.subjects)
+const SUBJECT_BY_SLUG: Record<string, string> = {
+  'cables-y-conductores': 'quote_cables',
+  transformadores: 'quote_transformers',
+  'tableros-y-protecciones': 'quote_panels',
+  iluminacion: 'quote_lighting',
+};
+
+const field =
+  'w-full rounded-lg border border-linea bg-white px-3.5 py-3 text-[16px] text-tinta ' +
+  'transition focus:border-carbon focus:outline-none focus:ring-2 focus:ring-verde/40';
+const label = 'font-display text-[14px] font-semibold text-carbon';
+---
+<form id="quote-form" class="flex flex-col gap-5" novalidate>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <label class="flex flex-col gap-1.5">
+      <span class={label}>Nombre y apellido</span>
+      <input type="text" name="name" required minlength="2" maxlength="100" autocomplete="name" class={field} />
+    </label>
+    <label class="flex flex-col gap-1.5">
+      <span class={label}>Empresa <span class="font-normal text-suave">(opcional)</span></span>
+      <input type="text" name="organization" maxlength="150" autocomplete="organization" class={field} />
+    </label>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <label class="flex flex-col gap-1.5">
+      <span class={label}>Correo</span>
+      <input type="email" name="email" required maxlength="254" autocomplete="email" class={field} />
+    </label>
+    <label class="flex flex-col gap-1.5">
+      <span class={label}>Teléfono o WhatsApp <span class="font-normal text-suave">(opcional)</span></span>
+      <input type="tel" name="phone" maxlength="30" pattern="[0-9+().\s\-]{7,30}" autocomplete="tel" placeholder="0412-000 00 00" class={field} />
+    </label>
+  </div>
+
+  <label class="flex flex-col gap-1.5">
+    <span class={label}>Línea de interés</span>
+    <select name="subject" class={field}>
+      {MAIN_LINES.map((l) => <option value={SUBJECT_BY_SLUG[l.slug]}>{l.name}</option>)}
+      <option value="quote_other">Otros suministros</option>
+    </select>
+  </label>
+
+  <label class="flex flex-col gap-1.5">
+    <span class={label}>Qué necesita</span>
+    <textarea name="message" required rows="6" minlength="10" maxlength="5000" class={field}
+              placeholder="Producto y especificación, cantidad y lugar de entrega"></textarea>
+  </label>
+
+  <!-- Honeypot: invisible para una persona, irresistible para un bot. Sin display:none, que algunos bots detectan. -->
+  <div class="absolute left-[-9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+    <label>Sitio web<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-4">
+    <button type="submit" class="btn btn-carbon disabled:opacity-60">Enviar solicitud</button>
+    <p class="form-status text-[15px]" role="status" aria-live="polite"></p>
+  </div>
+
+  <p class="text-[13px] leading-relaxed text-suave">
+    Usamos sus datos solo para responder esta solicitud. Ver el <a class="enlace font-normal" href="/privacidad">aviso de privacidad</a>.
+    Este formulario está protegido por reCAPTCHA de Google.
+  </p>
+</form>
+
+<script is:inline define:vars={{ endpoint: API_ENDPOINT, siteKey: SITE_KEY, email: SITE.email, wa: SITE.whatsapp.display }}>
+  (function () {
+    var form = document.getElementById('quote-form');
+    if (!form) return;
+    var status = form.querySelector('.form-status');
+    var button = form.querySelector('button[type="submit"]');
+
+    // Preseleccionar la línea si se llega desde una página de producto (/contacto?linea=quote_cables)
+    var pre = new URLSearchParams(location.search).get('linea');
+    if (pre && form.subject.querySelector('option[value="' + pre + '"]')) form.subject.value = pre;
+
+    // reCAPTCHA se carga recién cuando alguien toca el formulario, no en cada visita.
+    var loading = null;
+    function loadRecaptcha() {
+      if (window.grecaptcha && window.grecaptcha.execute) return Promise.resolve();
+      if (loading) return loading;
+      loading = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = 'https://www.google.com/recaptcha/api.js?render=' + siteKey;
+        s.async = true;
+        s.onload = function () {
+          if (window.grecaptcha && window.grecaptcha.ready) window.grecaptcha.ready(resolve);
+          else reject(new Error('recaptcha_not_available'));
+        };
+        s.onerror = function () { reject(new Error('recaptcha_script_failed')); };
+        document.head.appendChild(s);
+      });
+      loading.catch(function () { loading = null; });
+      return loading;
+    }
+    form.addEventListener('focusin', function () { loadRecaptcha().catch(function () {}); }, { once: true });
+
+    var alt = ' También puede escribirnos por WhatsApp al ' + wa + ' o a ' + email + '.';
+    var msgs = {
+      recaptcha: 'No pudimos verificar el envío.' + alt,
+      rate: 'Demasiados envíos seguidos. Espere unos minutos.' + alt,
+      validation: 'Revise los datos: el mensaje necesita al menos 10 caracteres y el teléfono solo números.',
+      generic: 'No se pudo enviar la solicitud.' + alt,
+    };
+    function say(text, isError) {
+      status.textContent = text;
+      status.className = 'form-status text-[15px] ' + (isError ? 'text-red-700' : 'text-suave');
+    }
+    function fail(text, err) {
+      if (err) console.error('Quote form error:', err);
+      button.disabled = false;
+      say(text || msgs.generic, true);
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      button.disabled = true;
+      say('Enviando…', false);
+
+      var d = new FormData(form);
+      var payload = {
+        site: 'marpi', locale: 'es',
+        name: d.get('name'), email: d.get('email'),
+        organization: d.get('organization') || '', phone: d.get('phone') || '',
+        subject: d.get('subject'), message: d.get('message'), website: d.get('website') || '',
+      };
+
+      loadRecaptcha()
+        .then(function () { return window.grecaptcha.execute(siteKey, { action: 'contact' }); })
+        .then(function (token) {
+          if (!token) throw new Error('recaptcha_empty_token');
+          payload.recaptchaToken = token;
+          return fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+            .then(function (res) {
+              if (res.ok) {
+                form.innerHTML =
+                  '<div class="rounded-xl border-l-4 border-verde bg-verde-claro p-6">' +
+                  '<p class="font-display text-[20px] font-bold text-carbon">Solicitud enviada</p>' +
+                  '<p class="mt-2 text-tinta">Gracias. Le responderemos con la cotización lo antes posible, de lunes a viernes de 8:00 a. m. a 6:00 p. m.</p></div>';
+              } else if (res.status === 403) fail(msgs.recaptcha, 'HTTP 403');
+              else if (res.status === 429) fail(msgs.rate, 'HTTP 429');
+              else if (res.status === 400) fail(msgs.validation, 'HTTP 400');
+              else fail(null, 'HTTP ' + res.status);
+            });
+        }, function (err) { fail(msgs.recaptcha, err); })
+        .catch(function (err) { fail(null, err); });
+    });
+  })();
+</script>

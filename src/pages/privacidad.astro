@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Aviso de privacidad" description="Cómo usa Representaciones Marpi los datos del formulario de cotización.">
+  <PageHero title="Aviso de privacidad" text="Qué datos pedimos en el formulario y para qué los usamos." />
+  <section class="contenedor max-w-3xl space-y-6 py-14 text-[17px]">
+    <div>
+      <h2 class="text-[22px] font-extrabold">Responsable</h2>
+      <p class="mt-2">{SITE.name}, RIF {SITE.rif}, {SITE.address.street}, {SITE.address.locality}, {SITE.address.region}. Correo: <a class="enlace" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+    <div>
+      <h2 class="text-[22px] font-extrabold">Qué datos pedimos</h2>
+      <p class="mt-2">Nombre, correo y lo que usted escriba en su solicitud. La empresa y el teléfono son opcionales.</p>
+    </div>
+    <div>
+      <h2 class="text-[22px] font-extrabold">Para qué los usamos</h2>
+      <p class="mt-2">Solo para responder su solicitud de cotización. No los vendemos ni los compartimos con terceros, y no le enviaremos publicidad.</p>
+    </div>
+    <div>
+      <h2 class="text-[22px] font-extrabold">Dónde se guardan</h2>
+      <p class="mt-2">La solicitud llega por correo a {SITE.email} y se guarda una copia en el servidor del sitio, para no perderla si el correo falla. Puede pedirnos que la borremos escribiendo a ese mismo correo.</p>
+    </div>
+    <div>
+      <h2 class="text-[22px] font-extrabold">reCAPTCHA</h2>
+      <p class="mt-2">Para evitar envíos automáticos, el formulario usa reCAPTCHA de Google, que se carga solo cuando usted empieza a llenarlo. Su uso está sujeto a la <a class="enlace" href="https://policies.google.com/privacy?hl=es">política de privacidad</a> y las <a class="enlace" href="https://policies.google.com/terms?hl=es">condiciones</a> de Google.</p>
+    </div>
+    <p class="text-[14px] text-suave">Este sitio no usa cookies propias ni herramientas de analítica.</p>
+  </section>
+</Base>

@@ -39,6 +39,7 @@ const waText = `Hola, quisiera cotizar ${line.name.toLowerCase()}:\n- Producto /
         </ul>
         <p class="mt-4 text-[14px] text-suave">Los precios cambian con el mercado (el cobre, sobre todo), así que cotizamos cada pedido al día.</p>
         <a class="btn btn-verde mt-6 w-full" href={waLink(waText)}><Icon name="chat" /> Cotizar por WhatsApp</a>
+        <a class="btn btn-borde mt-3 w-full" href={`/contacto?linea=${({ 'cables-y-conductores': 'quote_cables', transformadores: 'quote_transformers', 'tableros-y-protecciones': 'quote_panels', iluminacion: 'quote_lighting' } as Record<string, string>)[line.slug]}#quote-form`}>Cotizar por formulario</a>
       </div>
       <nav aria-label="Otras líneas" class="mt-8">
         <h2 class="font-display text-[13px] font-bold uppercase tracking-[.14em] text-suave">Otras líneas</h2>

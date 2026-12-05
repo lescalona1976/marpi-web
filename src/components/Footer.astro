@@ -31,8 +31,9 @@ const year = new Date().getFullYear();
   <div class="border-t border-white/10">
     <div class="contenedor flex flex-wrap items-center justify-between gap-3 py-5 text-[13px] text-white/50">
       <span>© {year} {SITE.name}</span>
-      <nav aria-label="Pie" class="flex gap-5">
+      <nav aria-label="Pie" class="flex flex-wrap gap-x-5 gap-y-2">
         {NAV.slice(1).map((n) => <a class="no-underline hover:text-white" href={n.href}>{n.label}</a>)}
+        <a class="no-underline hover:text-white" href="/privacidad">Privacidad</a>
         <a class="no-underline hover:text-white" href="/creditos">Créditos de imágenes</a>
       </nav>
     </div>

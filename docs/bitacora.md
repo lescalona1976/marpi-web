@@ -2,6 +2,16 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-05 (sábado, ~14:05): formulario de cotización (preparado, sin publicar)
+
+- **Confirmado con el código:** el formulario llega a `representacionesmarpi@gmail.com`, enviado por SMTP de Google desde `luis.escalona@stelliscorp.com` (la cuenta que ya usan Stellis y Alisotec), con «Responder a» = el cliente. Luis dio el visto bueno para tocar contact-api.
+- **contact-api** (commit `c3e1245`, rama `contact-api` del repo de Stellis): sitio `marpi` en español (asuntos de cotización por línea, correo con colores de Marpi y hora de Venezuela), campo **teléfono** opcional con migración de SQLite (probada sobre una copia de la base real: 3 filas intactas, idempotente), cada sitio acepta solo sus asuntos. Stellis y Alisotec sin cambios. **37 pruebas OK.** `.env`: `CONTACT_TO_MARPI` y `RECAPTCHA_SECRET_MARPI` (= la de Stellis, copiada sin mostrarla); respaldo `.env.bak-20261205` (600, fuera de git). El servicio en producción **no se reinició**.
+- **Sitio:** `QuoteForm.astro` en /contacto (nombre, empresa, correo, teléfono/WhatsApp, línea, mensaje, honeypot, reCAPTCHA v3 al tocar el formulario), botón «Cotizar por formulario» en cada línea con la línea preseleccionada (`?linea=`), página `/privacidad`, enlace en el pie. El pie del celular desbordaba 9 px con el enlace nuevo: corregido (`flex-wrap`).
+- **Nginx:** `include snippets/contact-api.conf;` en `marpi-prod.conf`. Probado de punta a punta con una Nginx aislada + una copia de contact-api en el puerto 4331: 400 sin datos, 400 con asunto de otro sitio, 403 con token falso (Google rechazó; ningún correo).
+- **Script para Luis:** `deploy/enable-contact.sh` (sudo): pruebas, reinicio de contact-api verificando Stellis y Alisotec (vuelta atrás automática al commit `be15b3f` si fallan), reinstala el bloque de Marpi y verifica su `/api/contact`.
+- **Falta (Luis):** agregar los dominios de Marpi a la clave de reCAPTCHA `…QksCjo` y correr el script. Después: publicar y prueba real. Revisión: https://claude.ai/artifact/WwFwbsEWeRmMU6A46NCCx9
+- Luis volvió a señalar respuestas en inglés: regla n.º 1 reforzada en `CLAUDE.md` y en la memoria.
+
 ## 2026-12-05 (sábado, 13:50): logo de C&V Inversiones Múltiples
 
 - Luis subió `docs/OC-605-WV Construcciones- Compras Faltantes.pdf` y pidió el logo de «CIB» para la franja de empresas. **Antes de nada:** `docs/*.pdf` al `.gitignore` (trae precios, RIF, direcciones, teléfonos, cédula y firma de terceros).
