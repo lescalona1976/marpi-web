@@ -6,7 +6,8 @@ Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
 - Luis subió `docs/OC-605-WV Construcciones- Compras Faltantes.pdf` y pidió el logo de «CIB» para la franja de empresas. **Antes de nada:** `docs/*.pdf` al `.gitignore` (trae precios, RIF, direcciones, teléfonos, cédula y firma de terceros).
 - El PDF es una **nota de entrega de C&V Inversiones Múltiples 12-34, C.A. a WV Construcciones IX, C.A.**; el único logo es el de C&V («CIB» = C&V por voz). Se extrajo la imagen embebida (231 × 187, con su máscara de transparencia) sin el sello ni la firma → `public/logos/cv-inversiones-multiples.png`.
-- Agregado a `PARTNERS` (`square: true`: logo casi cuadrado, más alto en la franja; la franja pasa a 7 columnas). Build + capturas sin errores. **Sin publicar:** se le preguntó a Luis si es C&V (y no WV Construcciones) y si publica. Revisión: https://claude.ai/artifact/6ntCer6AUQrNpfZ27oHXMp
+- Agregado a `PARTNERS` (`square: true`: logo casi cuadrado, más alto en la franja; la franja pasa a 7 columnas). Build + capturas sin errores. Se le preguntó a Luis si es C&V (y no WV Construcciones) antes de publicar. Revisión: https://claude.ai/artifact/6ntCer6AUQrNpfZ27oHXMp
+- **Luis confirmó («Procede»). Publicado a las 13:53** (`releases/20261205_135338`). Verificado desde rdp.alicanto: páginas 200, logo 200, 404 correcto; alisotec.com y stelliscorp.com igual. Capturas en vivo sin errores.
 - El scratchpad se había limpiado y se perdieron los scripts de captura: ahora viven en el repo, `tools/screenshots.mjs` y `tools/snap.mjs`.
 
 ## 2026-12-04 (viernes, ~13:45): cierre de la sesión

@@ -2,6 +2,9 @@
 
 Versiones publicadas en producción (`releases/<fecha>`). Lo más reciente arriba.
 
+## 2026-12-05 13:53 — `20261205_135338`
+- Franja de empresas y marcas: se suma **C&V Inversiones Múltiples 12-34, C.A.** con su logo (7 en total).
+
 ## 2026-12-04 13:34 — `20261204_133444`
 - Cabeceras interiores: las franjas verdes se ocultan en celular (tapaban el texto).
 

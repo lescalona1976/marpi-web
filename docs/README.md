@@ -1,6 +1,6 @@
 # Marpi web — estado y pendientes
 
-Actualizado el 2026-12-04 (cierre de la tarde). **Sitio en producción:** https://representacionesmarpi.com
+Actualizado el 2026-12-05 (C&V en la franja de empresas). **Sitio en producción:** https://representacionesmarpi.com
 
 ## Dónde está cada cosa
 
@@ -17,6 +17,8 @@ Actualizado el 2026-12-04 (cierre de la tarde). **Sitio en producción:** https:
 | `docs/ASSETS.md` | Logo, fotos (licencias) y logos de empresas |
 | `docs/investigacion.md` | Datos de la empresa con su fuente y estado |
 | `docs/propuesta-marpi.html` | Brochure, maqueta de inicio y plan (4-dic-2026) |
+| `tools/` | `screenshots.mjs` (capturas 1280/390 con chequeos) y `snap.mjs` (captura de un HTML suelto) |
+| `docs/*.pdf` (**fuera del repo**) | Documentos de clientes que sube Luis (p. ej. la nota de entrega de C&V) |
 | `docs/referencias/idea-oscar-2026-12-04.jpeg` | Idea de Oscar para el inicio (imagen hecha con IA) |
 | `assets-source/logo/` | Logo final (SVG, PNG, favicon) y el PNG original de 2020; ver su README |
 | `assets-source/original/` (750, **fuera del repo**) | PDF y PPTX «Marpi 2020» de Oscar |

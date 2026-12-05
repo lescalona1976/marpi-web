@@ -62,6 +62,7 @@ trabajamos», con el aviso «Las marcas y logotipos pertenecen a sus respectivos
 | Ekabel | `ekabel.svg` | ekabel.net (grupo Yottek) |
 | Cabel | texto | Interamericana de Cables Venezuela (grupo Centelsa); sin sitio ni logo público |
 | Maresa | texto | cliente y proveedor; sin sitio ni logo público |
+| C&V Inversiones Múltiples 12-34 | `cv-inversiones-multiples.png` | imagen embebida de una nota de entrega que subió Luis (2026-12-05), sin sello ni firma. El PDF queda fuera del repo (`docs/*.pdf`) |
 
 Los SVG se revisaron: sin scripts.
 
