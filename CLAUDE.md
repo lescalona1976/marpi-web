@@ -31,7 +31,7 @@ Antes de trabajar, lee en este orden:
   - **Fuera:** papelería y artículos de oficina.
 
 ## Reglas
-- **Regla n.º 1 (Luis, 2026-12-04): la conversación con Luis es siempre en español**, también los resúmenes y los informes finales. Documentos en español. El código va en inglés, con comentarios en español. Luis dicta por voz: interpreta los nombres mal transcritos («Marpin» = Marpi, «ekabel» = Cabel, «breques» = breakers…). Avanza paso a paso.
+- **Regla n.º 1 (Luis, 2026-12-04; repetida el 2026-12-05 porque se volvió a romper): la conversación con Luis es siempre en español**, también los resúmenes, las tablas, las preguntas y los informes finales. Revisarlo antes de cada mensaje, sobre todo después de leer código o logs en inglés. Documentos en español. El código va en inglés, con comentarios en español. Luis dicta por voz: interpreta los nombres mal transcritos («Marpin» = Marpi, «ekabel» = Cabel, «breques» = breakers…). Avanza paso a paso.
 - Luis está en hora de **Costa Rica (UTC−6)**. Marpi está en Venezuela (UTC−4).
 - **Hacer, mostrar, esperar validación:** construir, `npm run build` + `npm run preview`, capturas con Chromium headless (`/home/lescalona/tools/browser`) a 1280 y 390 px, y recién ahí pedir opinión. **Las capturas se le pasan a Luis con una URL** que abra en el navegador (página de revisión publicada), nunca como rutas de `/tmp`. Certificar uno mismo antes de pedirle a Luis que pruebe.
 - **Certificación 360** en cada cambio: validar antes, aguas arriba, aguas abajo y colaterales.
