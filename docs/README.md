@@ -1,6 +1,6 @@
 # Marpi web — estado y pendientes
 
-Actualizado el 2026-12-05 (formulario de cotización en producción). **Sitio en producción:** https://representacionesmarpi.com
+Actualizado el 2026-12-05 (cierre: sitio completo, formulario certificado por Oscar). **Sitio en producción:** https://representacionesmarpi.com
 
 ## Dónde está cada cosa
 
@@ -10,6 +10,7 @@ Actualizado el 2026-12-05 (formulario de cotización en producción). **Sitio en
 | `docs/PENDIENTES.md` | **Lo que falta. Empezar por acá** |
 | `docs/bitacora.md` | Bitácora cronológica, lo último arriba |
 | `docs/SESSION_2026-12-04.md` | Resumen de la sesión que puso el sitio en el aire |
+| `docs/SESSION_2026-12-05.md` | Logo de C&V y formulario de cotización |
 | `docs/CHANGELOG.md` | Versiones publicadas en producción |
 | `docs/ARCHITECTURE.md` | Plataforma, estructura y decisiones de diseño |
 | `docs/DEPLOY.md` | Publicar, volver atrás, Nginx, certificado, Git |

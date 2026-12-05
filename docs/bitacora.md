@@ -2,6 +2,12 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-05 (sábado, cierre): proyecto completo
+
+- **Oscar confirmó que le llegó el correo de prueba.** Formulario certificado de punta a punta.
+- Luis da el sitio por terminado por ahora. Lo próximo: cuando Oscar mande fotos (u otro material), se reemplazan las de Wikimedia Commons y, si quedan todas propias o de dominio público, se puede quitar `/creditos`.
+- Pendientes que quedan (no técnicos): Search Console, Google Business, foto de perfil de WhatsApp Business, `og:image`, subir el TTL del DNS. Ver `PENDIENTES.md`.
+
 ## 2026-12-05 (sábado, 14:07–14:20): formulario en producción
 
 - **14:07** Luis corrió `deploy/enable-contact.sh`: contact-api reiniciado con Marpi, Stellis y Alisotec igual, `/api/contact` de Marpi conectado. **14:09** sitio publicado con el formulario.

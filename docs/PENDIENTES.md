@@ -1,7 +1,8 @@
 # Pendientes — marpi-web
 
 Fuente de verdad sobre lo que falta. **Empezar cada sesión por acá.**
-Estado al 2026-12-05, tarde (hora de Costa Rica). El sitio está en producción, con formulario de cotización.
+Estado al 2026-12-05, cierre (hora de Costa Rica). **Sitio completo en producción, con formulario certificado.**
+Lo que sigue depende de material de Oscar (fotos) o de tareas de visibilidad; no hay trabajo técnico abierto.
 
 ---
 
@@ -10,7 +11,7 @@ Estado al 2026-12-05, tarde (hora de Costa Rica). El sitio está en producción,
 - [x] Marpi en contact-api (commit `c3e1245`), `.env`, reCAPTCHA con **clave propia** `…m6KsZ2`.
 - [x] `enable-contact.sh` corrido por Luis (14:07); formulario y `/privacidad` publicados (14:09).
 - [x] **Envío real de Luis a las 14:19:** mensaje #4, reCAPTCHA 0.9, `sent`.
-- [ ] Luis confirma con Oscar que llegó (Recibidos o Spam; si cae en Spam, marcar «No es spam»).
+- [x] **Oscar confirmó que le llegó** (2026-12-05). Formulario certificado de punta a punta.
 
 ## 2. Visibilidad
 
