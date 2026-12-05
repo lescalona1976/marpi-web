@@ -10,13 +10,13 @@
  * El correo llega a representacionesmarpi@gmail.com con «Responder a» = el cliente.
  *
  * La clave de sitio de reCAPTCHA es pública por diseño: viaja en el HTML. Es la
- * de Stellis (…QksCjo), con los dominios de Marpi agregados en la consola de
- * Google. contact-api exige que el token venga de un host de Marpi, así que
- * compartir la clave no mezcla los sitios.
+ * clave propia de Marpi (…m6KsZ2), creada por Luis el 2026-12-05. Su clave
+ * secreta va en /home/lescalona/contact-api/.env como RECAPTCHA_SECRET_MARPI.
+ * contact-api además exige que el token venga de un host de Marpi.
  */
 import { SITE, MAIN_LINES } from '../data/site';
 
-const SITE_KEY = '6Le-Jg0uAAAAAAYUfNNc6nxlHDHrblo9WIQksCjo';
+const SITE_KEY = '6LfYTvQsAAAAAPL0qvqIPA6CJYvHqRR-zwm6KsZ2';
 const API_ENDPOINT = '/api/contact';
 
 // Valores que contact-api acepta para Marpi (src/config.js → SITES.marpi.subjects)
@@ -51,7 +51,7 @@ const label = 'font-display text-[14px] font-semibold text-carbon';
     </label>
     <label class="flex flex-col gap-1.5">
       <span class={label}>Teléfono o WhatsApp <span class="font-normal text-suave">(opcional)</span></span>
-      <input type="tel" name="phone" maxlength="30" pattern="[0-9+().\s\-]{7,30}" autocomplete="tel" placeholder="0412-000 00 00" class={field} />
+      <input type="tel" name="phone" maxlength="30" autocomplete="tel" placeholder="0412-000 00 00" class={field} />
     </label>
   </div>
 

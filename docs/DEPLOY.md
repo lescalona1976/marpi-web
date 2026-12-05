@@ -39,6 +39,14 @@ instala el bloque definitivo. `nginx -t` antes de cada `reload`; si falla, resta
 Antes de correrlo, las configuraciones se probaron en una Nginx aislada, sin root, con certificado
 autofirmado y otros puertos (comando en la sesión del 2026-12-04).
 
+## 2b. Formulario: contact-api (sudo, lo corre Luis)
+
+`sudo bash deploy/enable-contact.sh` (corrido por Luis el 2026-12-05 14:07): pruebas de contact-api,
+reinicio del servicio verificando Stellis y Alisotec (vuelta atrás automática al commit `be15b3f` si
+fallan), reinstalación del bloque de Marpi con el `include` del snippet y verificación de
+`/api/contact` (POST vacío → 400, sin enviar correo). Configuración del servicio: `CONTACT_TO_MARPI` y
+`RECAPTCHA_SECRET_MARPI` en `/home/lescalona/contact-api/.env` (600); respaldo `.env.bak-20261205`.
+
 ## 3. Verificación desde afuera
 
 Desde el droplet `rdp.alicanto` (`ssh -i ~/.ssh/rdp.alicanto lescalona@157.245.230.23`):

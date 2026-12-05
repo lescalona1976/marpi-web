@@ -2,6 +2,17 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-05 (sábado, 14:07–14:20): formulario en producción
+
+- **14:07** Luis corrió `deploy/enable-contact.sh`: contact-api reiniciado con Marpi, Stellis y Alisotec igual, `/api/contact` de Marpi conectado. **14:09** sitio publicado con el formulario.
+- **Primer intento de Luis: rechazado (`browser-error`).** La clave de Stellis `…QksCjo` no tenía los dominios de Marpi: Luis los había puesto en la de Alisotec `…hBhWa9`, que además no sirve en modo invisible.
+- **Solución:** Luis creó una **clave propia para Marpi** (`…m6KsZ2`). Claude cambió la clave de sitio en `QuoteForm.astro` y republicó; Luis puso la secreta en el `.env` de contact-api y reinició (14:16). Verificado sin mostrarla: presente, distinta de la de Stellis, `.env` en 600.
+- Intentos de Luis con la página vieja en caché (`invalid-input-response`) agotaron el límite de 5 cada 15 min; Luis reinició el servicio para liberarlo (los contadores viven en memoria).
+- La prueba automática de Claude con la clave nueva: token válido pero **puntaje 0.1** (navegador automático), rechazada como corresponde. Solo una persona puede probar el formulario.
+- Corregido: el `pattern` del campo teléfono no era válido para el navegador (modo `v` de las expresiones regulares); se quitó, la validación queda en el servidor.
+- **14:19 envío real de Luis: mensaje #4, reCAPTCHA 0.9, `sent`.** Falta que Oscar confirme que llegó.
+- En español todo el tiempo: Luis volvió a marcar respuestas en inglés (tres veces en el día).
+
 ## 2026-12-05 (sábado, ~14:05): formulario de cotización (preparado, sin publicar)
 
 - **Confirmado con el código:** el formulario llega a `representacionesmarpi@gmail.com`, enviado por SMTP de Google desde `luis.escalona@stelliscorp.com` (la cuenta que ya usan Stellis y Alisotec), con «Responder a» = el cliente. Luis dio el visto bueno para tocar contact-api.

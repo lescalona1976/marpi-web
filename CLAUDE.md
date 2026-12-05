@@ -7,12 +7,11 @@ Estado al 2026-12-04: **sitio Astro en producción desde las 13:33** (antes, pá
 ## Página provisional («Sitio en construcción») — hecha el 2026-12-04
 
 - Fuente en `maintenance/`; se publica con `bash deploy/publish-maintenance.sh` (sin sudo: copia a `releases/` y mueve `current`).
-- Nginx: `deploy/nginx/marpi-prod.conf`, instalado con `sudo bash deploy/install-nginx.sh` (idempotente; lo corre Luis). Para deshacer: `deploy/uninstall-nginx.sh`. Sin contact-api todavía.
+- Nginx: `deploy/nginx/marpi-prod.conf`, instalado con `sudo bash deploy/install-nginx.sh` (idempotente; lo corre Luis). Para deshacer: `deploy/uninstall-nginx.sh`. El bloque incluye contact-api desde el 2026-12-05 (`deploy/enable-contact.sh`).
 - Cuando llegue el sitio Astro, `deploy/publish.sh` publica sobre el mismo `current` y se quita el `noindex`. El logo provisional se sirve con caché de un año: un logo nuevo va con otro nombre de archivo.
 
 ## Decisiones pendientes (preguntar de a una)
 - Fotos reales de Oscar (almacén, mercancía), cuando las tenga.
-- Formulario de cotización con contact-api (requiere aprobación de Luis).
 - Créditos de imágenes: Luis preferiría quitarlos; solo se puede si se cambian las 10 fotos CC BY / CC BY-SA por otras de dominio público.
 
 Antes de trabajar, lee en este orden:
@@ -47,7 +46,7 @@ Antes de trabajar, lee en este orden:
 - Astro + Tailwind, sitio estático, publicación por versiones (`releases/<fecha>` + symlink `current`) con `deploy/publish.sh` y vuelta atrás con `deploy/rollback-release.sh`. Copiar el patrón de `/var/www/alisotec-web`.
 - Arrancar en la **versión estable vigente de Astro** (los otros dos sitios migran a Astro 7 en enero de 2027).
 - Puerto local propuesto: **4324** (4321 equitimecronometro, 4322 stelliscorp-web, 4323 alisotec-web).
-- Formulario: POST a `/api/contact` del propio dominio → contact-api (`/home/lescalona/contact-api`). Destino: `representacionesmarpi@gmail.com`.
+- Formulario (en producción desde el 2026-12-05): `src/components/QuoteForm.astro` → POST a `/api/contact` del propio dominio → contact-api (`/home/lescalona/contact-api`, sitio `marpi`). Destino: `representacionesmarpi@gmail.com`; envía `luis.escalona@stelliscorp.com`. reCAPTCHA v3: **clave propia de Marpi `…m6KsZ2`** (secreta en el `.env` de contact-api; la `…hBhWa9` de Alisotec no sirve en modo invisible). Solo una persona puede probarlo: un navegador automático saca puntaje 0.1 y se rechaza. Límite: 5 envíos cada 15 min por IP.
 
 ## Repositorio
 Privado `lescalona1976/marpi-web`, remoto `git@github-marpi:lescalona1976/marpi-web.git`, deploy key `~/.ssh/github_marpi`. Identidad local: Luis Escalona <lescalona@gmail.com>.

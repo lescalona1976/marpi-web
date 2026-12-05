@@ -1,23 +1,16 @@
 # Pendientes — marpi-web
 
 Fuente de verdad sobre lo que falta. **Empezar cada sesión por acá.**
-Estado al 2026-12-04, cierre de la tarde (hora de Costa Rica). El sitio está en producción.
+Estado al 2026-12-05, tarde (hora de Costa Rica). El sitio está en producción, con formulario de cotización.
 
 ---
 
-## 1. Formulario de cotización (requiere aprobación de Luis)
+## 1. Formulario de cotización — hecho el 2026-12-05
 
-Hoy se cotiza por WhatsApp, teléfono o correo. El formulario va como en Alisotec y Stellis:
-POST a `/api/contact` del propio dominio → **contact-api** (`/home/lescalona/contact-api`,
-`127.0.0.1:4330`, **en producción** para los otros dos sitios).
-
-- [ ] Alta de Marpi en contact-api: sitio, destino `representacionesmarpi@gmail.com`, clave de
-      reCAPTCHA propia (`src/config.js` ya admite una por sitio). Script revisado; **lo corre Luis**.
-- [ ] `include snippets/contact-api.conf;` en `deploy/nginx/marpi-prod.conf` → reinstalar con
-      `sudo bash deploy/install-nginx.sh`.
-- [ ] Componente de formulario en `/contacto` (campos: nombre y empresa, teléfono/WhatsApp, correo,
-      línea de interés, qué necesita) + página de privacidad.
-- [ ] Prueba real de envío y certificación con `tools/browser/cert-form.mjs`.
+- [x] Marpi en contact-api (commit `c3e1245`), `.env`, reCAPTCHA con **clave propia** `…m6KsZ2`.
+- [x] `enable-contact.sh` corrido por Luis (14:07); formulario y `/privacidad` publicados (14:09).
+- [x] **Envío real de Luis a las 14:19:** mensaje #4, reCAPTCHA 0.9, `sent`.
+- [ ] Luis confirma con Oscar que llegó (Recibidos o Spam; si cae en Spam, marcar «No es spam»).
 
 ## 2. Visibilidad
 

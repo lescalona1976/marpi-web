@@ -14,7 +14,7 @@ Estado al 2026-12-04. Sitio en producción en https://representacionesmarpi.com.
 | Sitemap | `@astrojs/sitemap` → `sitemap-index.xml` |
 | Node | el del sistema, v22.23.4 (Astro 7 pide ≥ 22.23.4) |
 | Puerto local | **4324** (`npm run dev` / `npm run preview`) |
-| JavaScript en el navegador | **ninguno**. El menú del celular es `<details>`; WhatsApp son enlaces `wa.me` |
+| JavaScript en el navegador | **solo en /contacto** (formulario). El resto, ninguno: el menú del celular es `<details>`; WhatsApp son enlaces `wa.me` |
 
 Mismo patrón que alisotec-web y stelliscorp-web (que migran a Astro 7 en enero de 2027).
 
@@ -25,8 +25,8 @@ src/
   data/site.ts            ← ÚNICA fuente de datos: empresa, horario, líneas, clientes/marcas, enlaces
   data/photo-credits.json ← autor y licencia de cada foto (alimenta /creditos)
   layouts/Base.astro      ← <head>, JSON-LD, cabecera, pie, botón flotante de WhatsApp
-  components/             ← Header, Footer, PageHero, QuoteBand, LogoStrip, WhatsAppFloat, Icon
-  pages/                  ← index, productos/{index,[slug],otros-suministros}, nosotros, contacto, creditos, 404
+  components/             ← Header, Footer, PageHero, QuoteBand, LogoStrip, WhatsAppFloat, Icon, QuoteForm
+  pages/                  ← index, productos/{index,[slug],otros-suministros}, nosotros, contacto, privacidad, creditos, 404
   assets/brand/           ← logo en SVG (se importa como componente)
   assets/photos/          ← fotos originales (Astro las optimiza al construir)
   lib/schemas.ts          ← JSON-LD LocalBusiness (dirección, teléfonos, RIF, horario)
@@ -57,9 +57,26 @@ cambiar una línea se toca solo ese archivo.
 - **Logos de marcas** en gris parejo (`grayscale`), con su color al pasar el cursor; los que no tienen
   logo público (Cabel, Maresa) van en texto con el mismo peso.
 
-## 4. Lo que todavía no tiene
+## 4. Formulario de cotización (desde el 2026-12-05)
 
-- **Formulario de cotización:** irá como POST a `/api/contact` del propio dominio → contact-api
-  (`/home/lescalona/contact-api`, producción, compartido con Alisotec y Stellis). Requiere aprobación
-  de Luis y un script con sudo. Ver `PENDIENTES.md`.
+- `src/components/QuoteForm.astro` en /contacto: nombre, empresa (opc.), correo, teléfono/WhatsApp (opc.),
+  línea de interés (→ `subject`: `quote_cables`, `quote_transformers`, `quote_panels`, `quote_lighting`,
+  `quote_other`), mensaje, honeypot `website`. Cada página de línea enlaza `/contacto?linea=<subject>`.
+- POST JSON a `/api/contact` del propio dominio → Nginx (`include snippets/contact-api.conf;`) →
+  **contact-api** (`/home/lescalona/contact-api`, 127.0.0.1:4330), compartido con Stellis y Alisotec.
+- **reCAPTCHA v3 con clave propia de Marpi** (`…m6KsZ2`, creada por Luis el 2026-12-05). La clave de sitio
+  está en `QuoteForm.astro`; la secreta, en `/home/lescalona/contact-api/.env` como `RECAPTCHA_SECRET_MARPI`
+  (la puso Luis; nunca en el chat ni en el repo). El script de Google se carga recién al tocar el formulario.
+  contact-api exige que el token venga de un host de Marpi. (La `…hBhWa9` de Alisotec no sirve en modo
+  invisible: no usarla.)
+- **Probar:** solo una persona en un navegador real. Un navegador automático (Playwright) recibe puntaje
+  0.1 y contact-api lo rechaza, como debe ser. `tools/real-quote-test.mjs` sirve para ver el flujo y los
+  errores, no para que el envío pase.
+- Correo: a `representacionesmarpi@gmail.com`, desde `luis.escalona@stelliscorp.com` (SMTP de Google),
+  «Responder a» = el cliente; en español, colores de Marpi, hora de Venezuela.
+- Límite del servicio: 5 envíos cada 15 min por IP (las pruebas desde el droplet lo agotan rápido).
+- Aviso de privacidad en `/privacidad`.
+
+## 5. Lo que todavía no tiene
+
 - Imagen para compartir en redes (`og:image`).

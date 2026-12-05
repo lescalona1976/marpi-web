@@ -1,6 +1,6 @@
 # Marpi web — estado y pendientes
 
-Actualizado el 2026-12-05 (C&V en la franja de empresas). **Sitio en producción:** https://representacionesmarpi.com
+Actualizado el 2026-12-05 (formulario de cotización en producción). **Sitio en producción:** https://representacionesmarpi.com
 
 ## Dónde está cada cosa
 
@@ -33,7 +33,7 @@ Actualizado el 2026-12-05 (C&V en la franja de empresas). **Sitio en producción
 - RIF, dirección y WhatsApp (+58 412 719 2580) confirmados por Luis el 4-dic. Faltan horario, líneas actuales, clientes y marcas.
 - **Logo aprobado** (4-dic): escudo redibujado en SVG, versiones horizontal, negativo, círculo y favicon.
 - **Sin precios** (4-dic): todo se cotiza; los conductores siguen el precio del cobre.
-- **Sitio Astro en el aire** desde el 4-dic (13:33): 11 páginas. Publicar: `bash deploy/publish.sh`; volver atrás: `bash deploy/rollback-release.sh`. Falta: formulario con contact-api.
+- **Sitio Astro en el aire** desde el 4-dic (13:33): 11 páginas. Publicar: `bash deploy/publish.sh`; volver atrás: `bash deploy/rollback-release.sh`. Formulario de cotización en producción desde el 5-dic (contact-api).
 - **DNS apunta al servidor** (A `@` = 147.182.146.51; `www` CNAME). MX nulo, SPF `-all` y DMARC `reject` se dejan igual (Marpi usa Gmail).
 - **En producción desde el 4-dic:** página provisional en https://representacionesmarpi.com, con server block `marpi-prod` y certificado Let's Encrypt propio (apex + www, renovación automática con el autenticador nginx). Sin formulario todavía.
 
