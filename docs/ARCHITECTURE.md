@@ -77,6 +77,9 @@ cambiar una línea se toca solo ese archivo.
 - Límite del servicio: 5 envíos cada 15 min por IP (las pruebas desde el droplet lo agotan rápido).
 - Aviso de privacidad en `/privacidad`.
 
-## 5. Lo que todavía no tiene
+## 5. Enlaces y vista previa
 
-- Imagen para compartir en redes (`og:image`).
+- **WhatsApp** (`wa.me`): siempre `target="_blank" rel="noopener"` (Luis, 2026-12-06: no cerrar el sitio).
+- **Franja de cotización** (`QuoteBand`): WhatsApp + «Por formulario» (`/contacto?linea=…#quote-form`); nunca `mailto` en botones.
+- **Vista previa al compartir:** `public/og-marpi.png` (1200 × 630, escudo centrado), metas `og:image` y `twitter:image` en `Base.astro`. Regenerar con `tools/og-image.mjs`.
+- **Comprobar enlaces:** `tools/check-links.mjs [url]` (clic real en WhatsApp y en «Por formulario»).

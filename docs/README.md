@@ -1,6 +1,6 @@
 # Marpi web — estado y pendientes
 
-Actualizado el 2026-12-05 (cierre: sitio completo, formulario certificado por Oscar). **Sitio en producción:** https://representacionesmarpi.com
+Actualizado el 2026-12-06 (botones al formulario, WhatsApp en pestaña nueva, vista previa con el escudo). **Sitio en producción:** https://representacionesmarpi.com
 
 ## Dónde está cada cosa
 

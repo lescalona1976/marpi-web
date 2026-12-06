@@ -18,7 +18,7 @@ Lo que sigue depende de material de Oscar (fotos) o de tareas de visibilidad; no
 - [ ] Google Search Console: verificar el dominio y enviar `sitemap-index.xml`.
 - [ ] Perfil de Google Business (con el logo en círculo `marpi-circulo-640.png`).
 - [ ] WhatsApp Business de Oscar: foto de perfil con el logo en círculo y enlace al sitio.
-- [ ] Imagen para compartir en redes (`og:image`, 1200 × 630).
+- [x] Imagen para compartir en redes (`og-marpi.png`, 2026-12-06).
 
 ## 3. Contenido
 

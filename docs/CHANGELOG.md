@@ -2,6 +2,11 @@
 
 Versiones publicadas en producción (`releases/<fecha>`). Lo más reciente arriba.
 
+## 2026-12-06 — `20261206_100613`
+- Franja de cotización: «Por correo» (mailto) → **«Por formulario»**, con la línea preseleccionada en cada página de producto.
+- Todos los enlaces de WhatsApp abren en **pestaña nueva**.
+- Imagen de vista previa al compartir el enlace (`og-marpi.png`, escudo de Marpi).
+
 ## 2026-12-05 14:09 — formulario de cotización
 - /contacto: formulario (nombre, empresa, correo, teléfono/WhatsApp, línea, mensaje) con reCAPTCHA v3 → contact-api → representacionesmarpi@gmail.com.
 - Cada línea: botón «Cotizar por formulario» con la línea preseleccionada.
