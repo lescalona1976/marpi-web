@@ -2,6 +2,13 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-06 (domingo, 10:00): botones al formulario, WhatsApp en pestaña nueva, vista previa con el escudo
+
+- **Pedido de Luis:** los botones «Por correo» abrían un `mailto`. La franja de cotización (`QuoteBand`) ahora dice **«Por formulario»** y lleva a `/contacto#quote-form`; en cada línea, con la línea preseleccionada (`linea`). Las direcciones de correo escritas (pie, Contacto, Privacidad) siguen como `mailto`.
+- **WhatsApp en pestaña nueva:** los 7 enlaces `wa.me` llevan `target="_blank" rel="noopener"`. Verificado con clic real (`tools/check-links.mjs`): pestaña nueva con el mensaje prellenado, el sitio queda abierto.
+- **«Que WhatsApp abra con el logo»:** la foto del chat es la del perfil de WhatsApp Business de Oscar (la pone él; archivo `marpi-circulo-640.png`). Lo que controla el sitio es la **vista previa al compartir el enlace**: nueva `public/og-marpi.png` (1200 × 630, escudo centrado por el recorte cuadrado de WhatsApp), generada con `tools/og-image.mjs`, y metas `og:image` / `twitter:image`.
+- Build + capturas sin errores. Revisión: https://claude.ai/artifact/UbMXLQtfkwcuSv4iL2DpVf. **Sin publicar** hasta el visto bueno de Luis.
+
 ## 2026-12-05 (sábado, cierre): proyecto completo
 
 - **Oscar confirmó que le llegó el correo de prueba.** Formulario certificado de punta a punta.

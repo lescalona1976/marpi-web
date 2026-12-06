@@ -40,6 +40,14 @@ const fullTitle = currentPath === '/' ? title : `${title} · Representaciones Ma
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:locale" content="es_VE" />
+  <!-- Vista previa al compartir (WhatsApp, Facebook…). Escudo centrado: WhatsApp a veces la recorta en
+       cuadrado. Se genera con tools/og-image.mjs. -->
+  <meta property="og:image" content={`${site}/og-marpi.png`} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Logo de Representaciones Marpi: suministro eléctrico industrial en Caracas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content={`${site}/og-marpi.png`} />
 
   {[businessSchema, ...structuredData].map((s) => (
     <script type="application/ld+json" set:html={JSON.stringify(s)} />

@@ -16,11 +16,11 @@ import { OTHER_LINES, waLink } from '../../data/site';
         <div class="space-y-2 border-t-4 border-verde p-6">
           <h2 class="text-[22px] font-extrabold">{o.name}</h2>
           <p class="text-suave">{o.desc}</p>
-          <a class="inline-flex items-center gap-1 font-display text-[15px] font-semibold text-verde-texto no-underline" href={waLink(`Hola, quisiera cotizar ${o.name.toLowerCase()}:`)}>
+          <a class="inline-flex items-center gap-1 font-display text-[15px] font-semibold text-verde-texto no-underline" target="_blank" rel="noopener" href={waLink(`Hola, quisiera cotizar ${o.name.toLowerCase()}:`)}>
             <Icon name="chat" class="h-4 w-4" /> Cotizar por WhatsApp</a>
         </div>
       </article>
     ))}
   </section>
-  <QuoteBand />
+  <QuoteBand linea="quote_other" />
 </Base>

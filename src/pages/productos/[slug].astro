@@ -12,6 +12,8 @@ export function getStaticPaths() {
 const { line } = Astro.props as { line: ProductLine };
 const others = MAIN_LINES.filter((l) => l.slug !== line.slug);
 const waText = `Hola, quisiera cotizar ${line.name.toLowerCase()}:\n- Producto / especificación:\n- Cantidad:\n- Lugar de entrega:`;
+// Valor del formulario de cotización para esta línea (contact-api: SITES.marpi.subjects)
+const linea = ({ 'cables-y-conductores': 'quote_cables', transformadores: 'quote_transformers', 'tableros-y-protecciones': 'quote_panels', iluminacion: 'quote_lighting' } as Record<string, string>)[line.slug];
 ---
 <Base title={line.name} description={`${line.name}: ${line.short} Cotización por WhatsApp con Representaciones Marpi, Caracas.`}>
   <PageHero eyebrow="Productos" title={line.name} text={line.intro} />
@@ -38,8 +40,8 @@ const waText = `Hola, quisiera cotizar ${line.name.toLowerCase()}:\n- Producto /
           {line.quoteHints.map((h) => <li class="flex gap-2"><Icon name="arrow" class="mt-1 h-4 w-4 shrink-0 text-verde-texto" />{h}</li>)}
         </ul>
         <p class="mt-4 text-[14px] text-suave">Los precios cambian con el mercado (el cobre, sobre todo), así que cotizamos cada pedido al día.</p>
-        <a class="btn btn-verde mt-6 w-full" href={waLink(waText)}><Icon name="chat" /> Cotizar por WhatsApp</a>
-        <a class="btn btn-borde mt-3 w-full" href={`/contacto?linea=${({ 'cables-y-conductores': 'quote_cables', transformadores: 'quote_transformers', 'tableros-y-protecciones': 'quote_panels', iluminacion: 'quote_lighting' } as Record<string, string>)[line.slug]}#quote-form`}>Cotizar por formulario</a>
+        <a class="btn btn-verde mt-6 w-full" target="_blank" rel="noopener" href={waLink(waText)}><Icon name="chat" /> Cotizar por WhatsApp</a>
+        <a class="btn btn-borde mt-3 w-full" href={`/contacto?linea=${linea}#quote-form`}>Cotizar por formulario</a>
       </div>
       <nav aria-label="Otras líneas" class="mt-8">
         <h2 class="font-display text-[13px] font-bold uppercase tracking-[.14em] text-suave">Otras líneas</h2>
@@ -50,5 +52,5 @@ const waText = `Hola, quisiera cotizar ${line.name.toLowerCase()}:\n- Producto /
       </nav>
     </aside>
   </section>
-  <QuoteBand waText={waText} />
+  <QuoteBand waText={waText} linea={linea} />
 </Base>

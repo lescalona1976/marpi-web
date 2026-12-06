@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import { waLink } from '../data/site';
 ---
 <!-- Botón flotante: así compra el cliente venezolano (propuesta, «WhatsApp siempre a mano»). -->
-<a href={waLink()}
+<a target="_blank" rel="noopener" href={waLink()}
    class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-verde px-5 py-3.5 font-display text-[15px] font-bold text-carbon no-underline shadow-[0_8px_24px_rgba(0,0,0,.22)] transition hover:brightness-95"
    style="margin-bottom: env(safe-area-inset-bottom, 0px)">
   <Icon name="chat" class="h-5 w-5" /> WhatsApp

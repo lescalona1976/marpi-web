@@ -20,7 +20,7 @@ const year = new Date().getFullYear();
     <div>
       <h2 class="mb-3 font-display text-[13px] font-bold uppercase tracking-[.14em] text-white">Contacto</h2>
       <ul class="space-y-2">
-        <li><a class="no-underline hover:text-white" href={waLink()}>WhatsApp {SITE.whatsapp.display}</a></li>
+        <li><a class="no-underline hover:text-white" target="_blank" rel="noopener" href={waLink()}>WhatsApp {SITE.whatsapp.display}</a></li>
         {SITE.phones.map((p) => <li><a class="no-underline hover:text-white" href={`tel:${p.tel}`}>{p.display}</a></li>)}
         <li><a class="no-underline hover:text-white" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         <li>{SITE.hours.days}, {SITE.hours.open} a {SITE.hours.close}</li>

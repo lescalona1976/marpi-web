@@ -1,12 +1,16 @@
 ---
 import Icon from './Icon.astro';
-import { waLink, mailLink } from '../data/site';
-interface Props { title?: string; text?: string; waText?: string }
+import { waLink } from '../data/site';
+/** `linea`: valor del formulario (p. ej. `quote_cables`) para llegar con la línea ya elegida. */
+interface Props { title?: string; text?: string; waText?: string; linea?: string }
 const {
   title = '¿Qué necesita? Le enviamos la cotización',
   text = 'Escríbanos el producto, la cantidad y dónde lo necesita. No publicamos precios: el de los conductores sigue al cobre, que cambia todo el tiempo, y por eso cotizamos cada pedido al día.',
   waText,
+  linea,
 } = Astro.props;
+// Luis, 2026-12-06: el segundo botón va al formulario de cotización, no a un mailto.
+const formHref = `/contacto${linea ? `?linea=${linea}` : ''}#quote-form`;
 ---
 <section class="bg-verde">
   <div class="contenedor flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between">
@@ -15,8 +19,8 @@ const {
       <p class="mt-2 text-carbon/90">{text}</p>
     </div>
     <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
-      <a class="btn btn-carbon" href={waLink(waText)}><Icon name="chat" /> Cotizar por WhatsApp</a>
-      <a class="btn btn-borde" href={mailLink()}><Icon name="mail" /> Por correo</a>
+      <a class="btn btn-carbon" target="_blank" rel="noopener" href={waLink(waText)}><Icon name="chat" /> Cotizar por WhatsApp</a>
+      <a class="btn btn-borde" href={formHref}><Icon name="mail" /> Por formulario</a>
     </div>
   </div>
 </section>
