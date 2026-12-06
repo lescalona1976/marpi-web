@@ -2,6 +2,10 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-06 (domingo, ~10:15): cierre
+
+- Luis da por cerrado el día. Resumen en `SESSION_2026-12-06.md`. Pendiente: Oscar pone la foto de perfil de WhatsApp Business; fotos de Oscar cuando las mande.
+
 ## 2026-12-06 (domingo, 10:00): botones al formulario, WhatsApp en pestaña nueva, vista previa con el escudo
 
 - **Pedido de Luis:** los botones «Por correo» abrían un `mailto`. La franja de cotización (`QuoteBand`) ahora dice **«Por formulario»** y lleva a `/contacto#quote-form`; en cada línea, con la línea preseleccionada (`linea`). Las direcciones de correo escritas (pie, Contacto, Privacidad) siguen como `mailto`.
