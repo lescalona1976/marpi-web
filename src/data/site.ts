@@ -177,6 +177,12 @@ export const OTHER_LINES = [
   },
 ];
 
+/**
+ * Google Analytics 4 (Luis, 2026-12-12). Propiedad «Representaciones Marpi» en la cuenta de Luis,
+ * flujo web 16535851351. El ID es público por diseño: viaja en el HTML.
+ */
+export const GA_ID = 'G-03WV4NH8NJ';
+
 export const NAV = [
   { href: '/', label: 'Inicio' },
   { href: '/productos', label: 'Productos' },

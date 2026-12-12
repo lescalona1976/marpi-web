@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
-import { SITE } from '../data/site';
+import { SITE, GA_ID } from '../data/site';
 import { businessSchema } from '../lib/schemas';
 
 interface Props {
@@ -52,6 +52,31 @@ const fullTitle = currentPath === '/' ? title : `${title} · Representaciones Ma
   {[businessSchema, ...structuredData].map((s) => (
     <script type="application/ld+json" set:html={JSON.stringify(s)} />
   ))}
+
+  <!-- Google Analytics 4 (Luis, 2026-12-12). Ver docs/ARCHITECTURE.md §6 y /privacidad. -->
+  <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+  <script is:inline define:vars={{ gaId: GA_ID }}>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', gaId);
+
+    // Contactos que no pasan por el formulario: clics en WhatsApp, teléfono y correo.
+    // `ubicacion` dice desde dónde (página y parte de la página) para comparar botones.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href');
+      var name = href.indexOf('https://wa.me/') === 0 ? 'contact_whatsapp'
+        : href.indexOf('tel:') === 0 ? 'contact_phone'
+        : href.indexOf('mailto:') === 0 ? 'contact_email' : null;
+      if (!name) return;
+      var zona = a.closest('header') ? 'cabecera' : a.closest('footer') ? 'pie'
+        : a.classList.contains('fixed') ? 'boton_flotante' : 'contenido';
+      gtag('event', name, { ubicacion: location.pathname + ' · ' + zona });
+    }, true);
+  </script>
 </head>
 <body class="flex min-h-screen flex-col">
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">Saltar al contenido</a>

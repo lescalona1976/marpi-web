@@ -141,6 +141,8 @@ const label = 'font-display text-[14px] font-semibold text-carbon';
       say('Enviando…', false);
 
       var d = new FormData(form);
+      // Nombre legible de la línea para Analytics («Tableros y protecciones», no «quote_panels»)
+      var lineaNombre = form.subject.options[form.subject.selectedIndex].text;
       var payload = {
         site: 'marpi', locale: 'es',
         name: d.get('name'), email: d.get('email'),
@@ -156,6 +158,8 @@ const label = 'font-display text-[14px] font-semibold text-carbon';
           return fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
             .then(function (res) {
               if (res.ok) {
+                // Analytics: solicitud de cotización enviada (evento clave). `linea` = asunto elegido.
+                if (window.gtag) window.gtag('event', 'generate_lead', { form: 'cotizacion', linea: lineaNombre });
                 form.innerHTML =
                   '<div class="rounded-xl border-l-4 border-verde bg-verde-claro p-6">' +
                   '<p class="font-display text-[20px] font-bold text-carbon">Solicitud enviada</p>' +
