@@ -27,6 +27,8 @@ const fullTitle = currentPath === '/' ? title : `${title} · Representaciones Ma
   <meta name="description" content={description} />
   {noindex && <meta name="robots" content="noindex" />}
   <meta name="theme-color" content="#3A3A3A" />
+  <!-- Verificación de Google Search Console (Luis, 2026-12-12). No borrar: si se quita, Search Console deja de considerar verificado el sitio. -->
+  <meta name="google-site-verification" content="t8Fu8M0UuimKMZJmauxi3AiaSkqeRNOfbuGkKN4kpY4" />
   <link rel="canonical" href={canonical} />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
