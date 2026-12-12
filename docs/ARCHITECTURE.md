@@ -14,7 +14,7 @@ Estado al 2026-12-04. Sitio en producción en https://representacionesmarpi.com.
 | Sitemap | `@astrojs/sitemap` → `sitemap-index.xml` |
 | Node | el del sistema, v22.23.4 (Astro 7 pide ≥ 22.23.4) |
 | Puerto local | **4324** (`npm run dev` / `npm run preview`) |
-| JavaScript en el navegador | **solo en /contacto** (formulario). El resto, ninguno: el menú del celular es `<details>`; WhatsApp son enlaces `wa.me` |
+| JavaScript en el navegador | Google Analytics en todas las páginas (desde el 2026-12-12) y el formulario en /contacto. El menú del celular es `<details>`; WhatsApp son enlaces `wa.me` |
 
 Mismo patrón que alisotec-web y stelliscorp-web (que migran a Astro 7 en enero de 2027).
 
@@ -83,3 +83,25 @@ cambiar una línea se toca solo ese archivo.
 - **Franja de cotización** (`QuoteBand`): WhatsApp + «Por formulario» (`/contacto?linea=…#quote-form`); nunca `mailto` en botones.
 - **Vista previa al compartir:** `public/og-marpi.png` (1200 × 630, escudo centrado), metas `og:image` y `twitter:image` en `Base.astro`. Regenerar con `tools/og-image.mjs`.
 - **Comprobar enlaces:** `tools/check-links.mjs [url]` (clic real en WhatsApp y en «Por formulario»).
+
+## 6. Google Analytics 4 (desde el 2026-12-12)
+
+- Propiedad «Representaciones Marpi» en la cuenta de Google de Luis; flujo web `16535851351`; **ID de medición
+  `G-03WV4NH8NJ`** (`GA_ID` en `src/data/site.ts`; público por diseño). Zona horaria de la propiedad: Venezuela.
+- `gtag.js` en `Base.astro` (todas las páginas). Eventos propios:
+
+  | Evento | Cuándo | Parámetro |
+  |---|---|---|
+  | `generate_lead` | solicitud enviada por el formulario (`QuoteForm.astro`, al recibir 201) | `linea`: nombre de la línea |
+  | `contact_whatsapp` | clic en un enlace `wa.me` | `ubicacion`: «ruta · zona» (cabecera, pie, boton_flotante, contenido) |
+  | `contact_phone` | clic en `tel:` | `ubicacion` |
+  | `contact_email` | clic en `mailto:` | `ubicacion` |
+
+  Google agrega solos `page_view`, `click` (salidas), `form_start`, `scroll`, `user_engagement`.
+- En la consola (Luis): los cuatro eventos como **eventos clave**, y dimensiones personalizadas de evento
+  «Línea» (`linea`) y «Ubicación» (`ubicacion`).
+- **Probar sin ensuciar la propiedad:** `tools/check-analytics.mjs [url]` intercepta cada envío a
+  google-analytics.com y simula reCAPTCHA y `/api/contact` (ningún dato ni correo real).
+- Quien usa bloqueadores no aparece: las visitas quedan algo por debajo. Las solicitudes exactas están en
+  contact-api (`data/contact.sqlite`, `site = 'marpi'`).
+- `/privacidad` explica el uso de Analytics y cómo desactivarlo.

@@ -2,7 +2,7 @@
 
 Sitio de **Representaciones Marpi 2020, C.A.** (`representacionesmarpi.com`): ferretería eléctrica industrial en Caracas, de **Oscar Martínez**, amigo de Luis Escalona. El sitio es un **regalo de Luis**: todo debe ser sin costo de servicios (correo en Gmail, hosting en el droplet stelliscorp).
 
-Estado al 2026-12-06: **sitio completo en producción** (desde el 2026-12-04 13:33; formulario de cotización desde el 2026-12-05, certificado por Oscar; botones al formulario, WhatsApp en pestaña nueva y vista previa con el escudo desde el 2026-12-06). A la espera de fotos o comentarios de Oscar en https://representacionesmarpi.com (server block `marpi-prod`, certificado Let's Encrypt propio para apex + www, renovación con el autenticador nginx). Publicar con `bash deploy/publish.sh` (sin sudo); volver atrás con `bash deploy/rollback-release.sh`. Desarrollo: `npm run dev` en el puerto 4324. Proyecto abierto el 2026-12-04; antes se trabajó en la sesión de `/home/lescalona`.
+Estado al 2026-12-12: **sitio completo en producción** (desde el 2026-12-04 13:33; formulario de cotización desde el 2026-12-05, certificado por Oscar; botones al formulario, WhatsApp en pestaña nueva y vista previa con el escudo desde el 2026-12-06; Google Analytics 4 `G-03WV4NH8NJ` desde el 2026-12-12). A la espera de fotos o comentarios de Oscar en https://representacionesmarpi.com (server block `marpi-prod`, certificado Let's Encrypt propio para apex + www, renovación con el autenticador nginx). Publicar con `bash deploy/publish.sh` (sin sudo); volver atrás con `bash deploy/rollback-release.sh`. Desarrollo: `npm run dev` en el puerto 4324. Proyecto abierto el 2026-12-04; antes se trabajó en la sesión de `/home/lescalona`.
 
 ## Página provisional («Sitio en construcción») — hecha el 2026-12-04
 
@@ -36,6 +36,7 @@ Antes de trabajar, lee en este orden:
 - **Certificación 360** en cada cambio: validar antes, aguas arriba, aguas abajo y colaterales.
 - **Fotos:** solo con licencia libre y créditos en `src/data/photo-credits.json` (Wikimedia Commons; Unsplash bloquea la descarga automática).
 - **Enlaces (Luis, 2026-12-06):** WhatsApp siempre en pestaña nueva (`target="_blank" rel="noopener"`); los botones de cotización van al formulario (`/contacto?linea=…#quote-form`), nunca a un `mailto`. Comprobar con `tools/check-links.mjs`.
+- **Google Analytics (2026-12-12):** nunca mandar visitas ni eventos de prueba a la propiedad real; probar con `tools/check-analytics.mjs`, que intercepta los envíos. Detalle en `docs/ARCHITECTURE.md` §6.
 - **Sin datos inventados.** Años, clientes, marcas o cifras solo si los confirma Oscar o Luis. Nombres o logos de clientes solo con permiso.
 - **Servidor compartido** (stelliscorp, 147.182.146.51): Nginx, certificados, contact-api y DNS se tocan **solo con aprobación de Luis**, mediante un script revisado que él corre con sudo. Las sesiones de Claude no tienen sudo.
 - **contact-api está en producción** (formularios de Alisotec y Stellis): agregar Marpi requiere cambiar su configuración con aprobación de Luis.

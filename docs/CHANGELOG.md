@@ -2,6 +2,10 @@
 
 Versiones publicadas en producción (`releases/<fecha>`). Lo más reciente arriba.
 
+## 2026-12-12 — `20261212_093624`
+- **Google Analytics 4** (G-03WV4NH8NJ): visitas y eventos de contacto (`generate_lead`, `contact_whatsapp`, `contact_phone`, `contact_email`).
+- Aviso de privacidad: sección «Estadísticas de visitas».
+
 ## 2026-12-06 — `20261206_100613`
 - Franja de cotización: «Por correo» (mailto) → **«Por formulario»**, con la línea preseleccionada en cada página de producto.
 - Todos los enlaces de WhatsApp abren en **pestaña nueva**.

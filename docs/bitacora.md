@@ -2,6 +2,14 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-12 (sábado, 9:24–9:45): Google Analytics
+
+- Luis pidió estadísticas de visitas y de contactos como evidencia. Se eligió **Google Analytics 4** (gratis). Luis creó la propiedad; primero pegó un fragmento de **Tag Manager** (`GTM-WQXRVTK3`, no se usa) y después dio el ID de medición **`G-03WV4NH8NJ`** (flujo `16535851351`). El flujo va sin `www`: todo redirige al apex.
+- Integrado en `Base.astro`: `page_view` y clics en WhatsApp, teléfono y correo (`ubicacion`); en el formulario, `generate_lead` con el nombre de la línea. `/privacidad` actualizada (antes decía «sin analítica»).
+- Probado con `tools/check-analytics.mjs`, que intercepta los envíos (nada llegó a la propiedad real, ningún correo). Capturas sin errores. Revisión: https://claude.ai/artifact/6c1eZAkhG1oWugsjgkH1r5
+- **Luis aprobó. Publicado** (`releases/20261212_093624`); verificado desde rdp.alicanto y con la prueba interceptada sobre el sitio en vivo. Alisotec y Stellis igual.
+- Falta (Luis): eventos clave y dimensiones personalizadas en la consola; comprobar en Tiempo real.
+
 ## 2026-12-06 (domingo, ~10:15): cierre
 
 - Luis da por cerrado el día. Resumen en `SESSION_2026-12-06.md`. Pendiente: Oscar pone la foto de perfil de WhatsApp Business; fotos de Oscar cuando las mande.
