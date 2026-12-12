@@ -12,6 +12,7 @@ Actualizado el 2026-12-12 (Google Analytics 4 y Search Console). **Sitio en prod
 | `docs/SESSION_2026-12-04.md` | Resumen de la sesión que puso el sitio en el aire |
 | `docs/SESSION_2026-12-05.md` | Logo de C&V y formulario de cotización |
 | `docs/SESSION_2026-12-06.md` | Botones al formulario, WhatsApp en pestaña nueva, vista previa con el escudo |
+| `docs/SESSION_2026-12-12.md` | Google Analytics y Search Console; Google Business pospuesto |
 | `docs/CHANGELOG.md` | Versiones publicadas en producción |
 | `docs/ARCHITECTURE.md` | Plataforma, estructura y decisiones de diseño |
 | `docs/DEPLOY.md` | Publicar, volver atrás, Nginx, certificado, Git |
