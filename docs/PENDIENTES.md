@@ -16,12 +16,11 @@ Lo que sigue depende de material de Oscar (fotos) o de tareas de visibilidad; no
 ## 2. Visibilidad
 
 - [x] **Google Analytics 4** publicado el 2026-12-12 (`ARCHITECTURE.md` §6).
-- [ ] **Luis, en la consola de Analytics:** marcar `generate_lead`, `contact_whatsapp`, `contact_phone` y
-      `contact_email` como eventos clave; crear las dimensiones «Línea» (`linea`) y «Ubicación» (`ubicacion`).
-      Pasos en https://claude.ai/artifact/6c1eZAkhG1oWugsjgkH1r5
-- [ ] Agregar a Oscar como «Lector» de la propiedad, si Luis quiere que vea los informes.
+- [x] Luis comprobó en Tiempo real (`contact_whatsapp` llegó), marcó los 4 eventos clave y creó las
+      dimensiones «Línea» (`linea`) y «Ubicación» (`ubicacion`) — 2026-12-12.
+- [ ] (Opcional, por ahora no) Oscar como «Lector» de la propiedad: Administrar → Gestión del acceso.
+- [ ] Google Search Console: verificar el dominio, enviar `sitemap-index.xml` y vincularlo con Analytics.
 
-- [ ] Google Search Console: verificar el dominio y enviar `sitemap-index.xml`.
 - [ ] Perfil de Google Business (con el logo en círculo `marpi-circulo-640.png`).
 - [ ] WhatsApp Business de Oscar: foto de perfil con el logo en círculo (archivo y pasos en
       https://claude.ai/artifact/UbMXLQtfkwcuSv4iL2DpVf) y enlace al sitio. **Lo hace Oscar.**

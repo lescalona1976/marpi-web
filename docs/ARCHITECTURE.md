@@ -98,8 +98,12 @@ cambiar una línea se toca solo ese archivo.
   | `contact_email` | clic en `mailto:` | `ubicacion` |
 
   Google agrega solos `page_view`, `click` (salidas), `form_start`, `scroll`, `user_engagement`.
-- En la consola (Luis): los cuatro eventos como **eventos clave**, y dimensiones personalizadas de evento
-  «Línea» (`linea`) y «Ubicación» (`ubicacion`).
+- En la consola (hecho por Luis el 2026-12-12): los cuatro eventos como **eventos clave**, y dimensiones
+  personalizadas de evento «Línea» (`linea`) y «Ubicación» (`ubicacion`). Oscar sin acceso por ahora.
+- **Dónde ver cada cifra:** visitas en Informes → Resumen; origen en Adquisición → Adquisición de tráfico;
+  páginas en Interacción → Páginas y pantallas; contactos en Interacción → Eventos (columna «Eventos clave»);
+  línea pedida: clic en `generate_lead` → tarjeta «Línea»; botón de WhatsApp: clic en `contact_whatsapp` →
+  tarjeta «Ubicación». PDF mensual: compartir → Descargar archivo.
 - **Probar sin ensuciar la propiedad:** `tools/check-analytics.mjs [url]` intercepta cada envío a
   google-analytics.com y simula reCAPTCHA y `/api/contact` (ningún dato ni correo real).
 - Quien usa bloqueadores no aparece: las visitas quedan algo por debajo. Las solicitudes exactas están en
