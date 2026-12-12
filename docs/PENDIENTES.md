@@ -19,7 +19,9 @@ Lo que sigue depende de material de Oscar (fotos) o de tareas de visibilidad; no
 - [x] Luis comprobó en Tiempo real (`contact_whatsapp` llegó), marcó los 4 eventos clave y creó las
       dimensiones «Línea» (`linea`) y «Ubicación» (`ubicacion`) — 2026-12-12.
 - [ ] (Opcional, por ahora no) Oscar como «Lector» de la propiedad: Administrar → Gestión del acceso.
-- [ ] Google Search Console: verificar el dominio, enviar `sitemap-index.xml` y vincularlo con Analytics.
+- [x] **Google Search Console** (2026-12-12): propiedad de prefijo `https://representacionesmarpi.com/`, verificada con
+      etiqueta HTML (`Base.astro`); `sitemap-index.xml` enviado (Correcto); inicio ya indexado e indexación solicitada;
+      vinculada con Analytics (colección «Search Console» publicada en Informes).
 
 - [ ] Perfil de Google Business (con el logo en círculo `marpi-circulo-640.png`).
 - [ ] WhatsApp Business de Oscar: foto de perfil con el logo en círculo (archivo y pasos en

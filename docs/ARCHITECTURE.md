@@ -109,3 +109,12 @@ cambiar una línea se toca solo ese archivo.
 - Quien usa bloqueadores no aparece: las visitas quedan algo por debajo. Las solicitudes exactas están en
   contact-api (`data/contact.sqlite`, `site = 'marpi'`).
 - `/privacidad` explica el uso de Analytics y cómo desactivarlo.
+
+## 7. Google Search Console (desde el 2026-12-12)
+
+- Propiedad de **prefijo de URL** `https://representacionesmarpi.com/` en la cuenta de Luis (la misma de Analytics).
+- **Verificación por etiqueta HTML:** `<meta name="google-site-verification" …>` en `Base.astro`. **No borrarla**:
+  sin ella la propiedad deja de estar verificada. (La verificación por Analytics falló: el verificador busca el
+  fragmento de gtag escrito literalmente y el nuestro usa `define:vars`.)
+- Sitemap enviado: `sitemap-index.xml` (estado Correcto). Vinculada con Analytics: Informes → Search Console
+  (Consultas, Tráfico de búsqueda orgánica), con 2–3 días de atraso.

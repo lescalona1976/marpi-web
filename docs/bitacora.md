@@ -2,6 +2,12 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-12 (sábado, ~9:45–10:05): Google Search Console
+
+- Paso a paso con Luis. Propiedad de prefijo de URL `https://representacionesmarpi.com/`. La verificación por Google Analytics **falló** («no se encontró código de seguimiento»: el verificador busca el fragmento literal de gtag y el nuestro usa `define:vars`); se verificó con la **etiqueta HTML** (meta en `Base.astro`, publicada y comprobada desde rdp.alicanto).
+- `sitemap-index.xml` enviado: Correcto. Inspección de `/`: **ya estaba en Google**, HTTPS y todo en verde; indexación solicitada.
+- Vinculada con Analytics; la colección «Search Console» ya estaba publicada en Informes.
+
 ## 2026-12-12 (sábado, 9:24–9:45): Google Analytics
 
 - Luis pidió estadísticas de visitas y de contactos como evidencia. Se eligió **Google Analytics 4** (gratis). Luis creó la propiedad; primero pegó un fragmento de **Tag Manager** (`GTM-WQXRVTK3`, no se usa) y después dio el ID de medición **`G-03WV4NH8NJ`** (flujo `16535851351`). El flujo va sin `www`: todo redirige al apex.
