@@ -12,6 +12,7 @@ Estado al 2026-12-12: **sitio completo en producción** (desde el 2026-12-04 13:
 
 ## Decisiones pendientes (preguntar de a una)
 - Fotos reales de Oscar (almacén, mercancía), cuando las tenga.
+- Google Business: pospuesto; necesita la cuenta de Google de Marpi (de Oscar) y su verificación en el almacén. Ver `docs/PENDIENTES.md`.
 - Créditos de imágenes: Luis preferiría quitarlos; solo se puede si se cambian las 10 fotos CC BY / CC BY-SA por otras de dominio público.
 
 Antes de trabajar, lee en este orden:

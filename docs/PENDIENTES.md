@@ -23,7 +23,15 @@ Lo que sigue depende de material de Oscar (fotos) o de tareas de visibilidad; no
       etiqueta HTML (`Base.astro`); `sitemap-index.xml` enviado (Correcto); inicio ya indexado e indexación solicitada;
       vinculada con Analytics (colección «Search Console» publicada en Informes).
 
-- [ ] Perfil de Google Business (con el logo en círculo `marpi-circulo-640.png`).
+- [ ] **Perfil de Google Business — pospuesto (Luis, 2026-12-12).** Se crea con la cuenta de Google **de Marpi**
+      (`representacionesmarpi@gmail.com`, la maneja Oscar; Luis no tiene acceso), no con la de Luis: así la ficha
+      queda a nombre del negocio. Oscar lo crea (o le da acceso a Luis) y agrega a Luis como administrador.
+      **Verificación:** en Venezuela suele ser un **video corto grabado en el almacén** (letrero o fachada, mercancía,
+      un documento como el RIF); a veces SMS o correo. Lo hace Oscar desde su teléfono.
+      Datos para la ficha (todos confirmados): nombre «Representaciones Marpi 2020, C.A.», categoría tipo
+      «Tienda de suministros eléctricos», teléfono/WhatsApp +58 412 719 2580, sitio https://representacionesmarpi.com,
+      horario lunes a viernes 8:00–18:00, dirección Av. José Félix Rivas, Caracas, Miranda 1073 (decidir con Oscar si
+      se muestra o se usa «zona de servicio»), logo `marpi-circulo-640.png`.
 - [ ] WhatsApp Business de Oscar: foto de perfil con el logo en círculo (archivo y pasos en
       https://claude.ai/artifact/UbMXLQtfkwcuSv4iL2DpVf) y enlace al sitio. **Lo hace Oscar.**
 - [x] Imagen para compartir en redes (`og-marpi.png`, 2026-12-06).

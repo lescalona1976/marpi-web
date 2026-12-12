@@ -2,6 +2,10 @@
 
 Lo más reciente va arriba. Horas en Costa Rica (UTC−6).
 
+## 2026-12-12 (sábado, ~10:05): Google Business, pospuesto
+
+- Se recomendó crearlo con la cuenta de Google de Marpi (`representacionesmarpi@gmail.com`) y no con la de Luis, para que la ficha sea del negocio; la verificación suele ser un video de Oscar en el almacén. Luis no tiene acceso a esa cuenta y no es momento de pedirle videos a Oscar: **queda en PENDIENTES** con los pasos y los datos de la ficha.
+
 ## 2026-12-12 (sábado, ~9:45–10:05): Google Search Console
 
 - Paso a paso con Luis. Propiedad de prefijo de URL `https://representacionesmarpi.com/`. La verificación por Google Analytics **falló** («no se encontró código de seguimiento»: el verificador busca el fragmento literal de gtag y el nuestro usa `define:vars`); se verificó con la **etiqueta HTML** (meta en `Base.astro`, publicada y comprobada desde rdp.alicanto).
